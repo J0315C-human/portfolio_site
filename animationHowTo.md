@@ -71,6 +71,7 @@ Choose a **cursormode** from the dropdown, press `Q` to cycle forward, or press 
 | **large** | Six triangles across three rows and two columns. |
 | **left**, **right** | One triangle of the matching orientation. |
 | **left 2**, **right 2** | Up to five triangles of the matching orientation. Start the stamp on a triangle facing that way. |
+| **fill** | Click to recolor the connected region that matches the clicked triangle’s swatch. Connections follow shared edges. One **undo** reverses the fill, and dragging does not trigger more fills. |
 
 Brushes are clipped at the grid edges. [Brush shapes source](src/patterns/cursorTypes.ts)
 

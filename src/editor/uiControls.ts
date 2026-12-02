@@ -63,6 +63,7 @@ const cursorModes = [
   'left_2',
   'right',
   'right_2',
+  'fill',
 ]
 
 const timingFunctions = [

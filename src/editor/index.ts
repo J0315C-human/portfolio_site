@@ -8,7 +8,7 @@ import Elements from './elements';
 import TweenBlocks from './tweenBlocks';
 import UndoQueue from './undoQueue';
 import { getTimingFunction } from '../patterns/timingFunctions';
-import { getCursor } from '../patterns/cursorTypes';
+import { getCursor, getFillRegion } from '../patterns/cursorTypes';
 import constants from '../constants';
 /* What this class does:
 -Keeps track of past frames from animation
@@ -257,15 +257,20 @@ class Editor {
     if (checkMouseDown && e.buttons === 0) return;
     const { curAltColorIdx, curColorIdx, shiftDown, cursorMode, zDown } = this.uiControls.state;
     const colorIdx = shiftDown ? curAltColorIdx : curColorIdx;
-    const cursor = getCursor(cursorMode, j, i);
+    if (cursorMode === 'fill' && checkMouseDown) return;
+    const cursor = cursorMode === 'fill'
+      ? getFillRegion(this.triColors, j, i)
+      : getCursor(cursorMode, j, i);
     const changes = cursor.map(pos => ({ j: pos.j, i: pos.i, color: this.triColors[pos.j][pos.i] }))
       .filter(chg => !((chg.color === colorIdx) || (zDown && (chg.color === curAltColorIdx))));
     if (cursor.length === 0 || changes.length === 0) return;
-    changes.forEach(chg => {
+    const appliedChanges = changes.filter(chg => {
       this.setTriangleColor(chg.j, chg.i, colorIdx);
-    })
+      return this.triColors[chg.j][chg.i] === colorIdx;
+    });
+    if (appliedChanges.length === 0) return;
     this.undoQueue.add(() => {
-      changes.forEach(chg => {
+      appliedChanges.forEach(chg => {
         this.setTriangleColor(chg.j, chg.i, chg.color);
       })
     })

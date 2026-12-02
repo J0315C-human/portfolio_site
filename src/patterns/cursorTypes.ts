@@ -133,3 +133,26 @@ const removeOutOfBounds = (cursor: Position[]) =>
   )
 
 export const getCursor = (name: string, j, i) => removeOutOfBounds(_getCursor(name, j, i));
+
+export const getFillRegion = (grid: number[][], j: number, i: number): Position[] => {
+  const color = grid[j][i];
+  const region = [{ j, i }];
+  const visited = new Set([j * grid[0].length + i]);
+
+  for (let index = 0; index < region.length; index++) {
+    const { j, i } = region[index];
+    // Every triangle shares edges with its neighbors above, below, and on one side.
+    const side = ifLeft(j, i, [{ j, i: i + 1 }], [{ j, i: i - 1 }]);
+    const neighbors = [{ j: j - 1, i }, { j: j + 1, i }, ...side];
+    for (const neighbor of neighbors) {
+      const row = grid[neighbor.j];
+      const key = neighbor.j * grid[0].length + neighbor.i;
+      if (row && row[neighbor.i] === color && !visited.has(key)) {
+        visited.add(key);
+        region.push(neighbor);
+      }
+    }
+  }
+
+  return region;
+};
