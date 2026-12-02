@@ -5,8 +5,8 @@
 // Data: wordfreq/data/large_ja.msgpack.gz. License: https://creativecommons.org/licenses/by-sa/4.0/
 // First 1,000 distinct multi-kana forms per script in frequency order, excluding
 // standalone marks and forms without a supported contextual reading.
-const wordLists = {
-  hiragana: `
+export const wordLists = {
+    hiragana: `
     ない から です する ます こと いる てる ある いい まし この
     そう たら けど これ よう じゃ その たい だけ まで なる なら
     という それ でも れる だろ なく ため あり もの さん ので として
@@ -92,7 +92,7 @@ const wordLists = {
     がい しんどい すてき にあたり ありゃ いまいち いも おいしく かま こなし つまら ほし
     まね もみ わたる あいだ
   `.trim().split(/\s+/),
-  katakana: `
+    katakana: `
     ゲーム アメリカ アニメ サイト テレビ ダメ ネット イベント システム ニュース マジ チーム
     カード エロ シリーズ ライブ アプリ マン モデル イメージ バカ レベル クソ サービス
     デザイン データ ファン メール リンク プロ メンバー バス ブログ ポイント タイプ スポーツ
@@ -179,3 +179,4 @@ const wordLists = {
     レア ロケ アップル アナル
   `.trim().split(/\s+/),
 };
+//# sourceMappingURL=words.js.map
