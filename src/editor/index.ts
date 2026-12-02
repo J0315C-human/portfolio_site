@@ -95,9 +95,10 @@ class Editor {
   private setBtnHandlers = () => {
     const ec = this.eventChannel;
     const uiState = this.uiControls.state;
-    ec.subscribe('btnUndo', this.undoQueue.undo);
+    ec.subscribe('btnUndo', this.undo);
     ec.subscribe('btnFrame', () => this.stashFrame(false));
     ec.subscribe('btnPlay', this.play);
+    ec.subscribe('btnRestart', this.restart);
     ec.subscribe('btnSave', this.save);
     ec.subscribe('btnLoad', this.load);
     ec.subscribe('btnRecolor', this.recolor);
@@ -140,9 +141,10 @@ class Editor {
   private setKeyHandlers = () => {
     const callIfInputNotFocused = (func: () => any) => () => { if (!this.uiControls.state.inputFocused) func(); }
     const ec = this.eventChannel;
-    ec.subscribe('keypress_s', callIfInputNotFocused(this.undoQueue.undo));
+    ec.subscribe('keypress_s', callIfInputNotFocused(this.undo));
     ec.subscribe('keypress_f', callIfInputNotFocused(this.stashFrame));
     ec.subscribe('keypress_p', callIfInputNotFocused(this.play));
+    ec.subscribe('keypress_b', callIfInputNotFocused(this.restart));
     ec.subscribe('keypress_c', callIfInputNotFocused(this.clear));
     ec.subscribe('keypress_l', callIfInputNotFocused(this.load));
     ec.subscribe('keypress_k', callIfInputNotFocused(this.save));
@@ -152,13 +154,7 @@ class Editor {
   private setOtherEventHandlers = () => {
     this.eventChannel.subscribe('editor_load_frames', this.loadFrames(true));
     this.eventChannel.subscribe('editor_add_frames', this.loadFrames(false));
-    this.eventChannel.subscribe('animation_finished', () => {
-      this.g.tl.clear();
-      this.recreateSvgTriangles();
-      this.redrawCurrentFrame();
-      this.setElapsedDisplay(this.elapsed);
-      this.isPlaying = false;
-    });
+    this.eventChannel.subscribe('animation_finished', this.stopPreview);
     this.eventChannel.subscribe('frame_timing_val_changed', this.handleTimingValChanged);
   }
 
@@ -380,6 +376,31 @@ class Editor {
     }
   }
 
+  private stopPreview = () => {
+    this.g.tl.pause();
+    this.g.tl.clear();
+    this.eventChannel.dispatch({ type: 'set_frame_caret', payload: { frameIdx: -1 } });
+    this.recreateSvgTriangles();
+    this.redrawCurrentFrame();
+    this.setElapsedDisplay(this.elapsed);
+    this.isPlaying = false;
+  }
+
+  private undo = () => {
+    if (this.isPlaying) {
+      this.stopPreview();
+    } else {
+      this.undoQueue.undo();
+    }
+  }
+
+  private restart = () => {
+    if (this.isPlaying) {
+      this.stopPreview();
+    }
+    this.play();
+  }
+
   private play = () => {
     if (this.isPlaying) {
       if (this.g.tl.paused()) {
@@ -402,14 +423,9 @@ class Editor {
     this.g.tl.eventCallback("onComplete", () => {
       this.eventChannel.dispatch({ type: 'animation_finished' });
     });
-    // undo: pause and reset
-    this.undoQueue.add(() => {
-      this.g.tl.pause();
-      this.eventChannel.dispatch({ type: 'animation_finished' });
-    })
     this.setElapsedDisplay(0);
     this.isPlaying = true;
-    this.g.tl.play();
+    this.g.tl.play(0);
   }
 
   // private drawFrame = (idx: number) => {

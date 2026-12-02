@@ -147,6 +147,7 @@ class UIControls {
     ec.addButtonEventSource('btnUndo', el.btnUndo);
     ec.addButtonEventSource('btnFrame', el.btnFrame);
     ec.addButtonEventSource('btnPlay', el.btnPlay);
+    ec.addButtonEventSource('btnRestart', el.btnRestart);
     ec.addButtonEventSource('btnSave', el.btnSave);
     ec.addButtonEventSource('btnLoad', el.btnLoad);
     ec.addButtonEventSource('btnRecolor', el.btnRecolor);

@@ -20,6 +20,7 @@ export default class Elements {
   btnUndo: HTMLButtonElement;
   btnFrame: HTMLButtonElement;
   btnPlay: HTMLButtonElement;
+  btnRestart: HTMLButtonElement;
   btnSave: HTMLButtonElement;
   btnLoad: HTMLButtonElement;
   btnAddAnimation: HTMLButtonElement;
@@ -53,6 +54,7 @@ export default class Elements {
     this.btnUndo = document.getElementById('editor-option-undo') as HTMLButtonElement;
     this.btnFrame = document.getElementById('editor-option-frame') as HTMLButtonElement;
     this.btnPlay = document.getElementById('editor-option-play') as HTMLButtonElement;
+    this.btnRestart = document.getElementById('editor-option-restart') as HTMLButtonElement;
     this.btnSave = document.getElementById('editor-option-save') as HTMLButtonElement;
     this.btnLoad = document.getElementById('editor-option-load') as HTMLButtonElement;
     this.btnAddAnimation = document.getElementById('editor-option-add-animation') as HTMLButtonElement;
