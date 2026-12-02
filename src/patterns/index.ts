@@ -1,5 +1,4 @@
 import { TweenLite, Linear } from 'gsap';
-import { CSSRulePlugin } from 'gsap/CSSRulePlugin';
 import { ColorPropsPlugin } from 'gsap/ColorPropsPlugin';
 import { PatternData } from "../typings";
 import Globals from "../globals";
@@ -7,8 +6,6 @@ import EventChannel from '../editor/EventChannel';
 import constants from '../constants';
 import { CanvasTriangle } from 'dom/triangles';
 
-// The homepage paper shares one pseudo-element rule; the standalone preview uses .content.
-const cssRule = CSSRulePlugin.getRule('.site-header::before') || CSSRulePlugin.getRule('.content');
 console.log(ColorPropsPlugin);
 
 export default class Patterns {
@@ -24,21 +21,6 @@ export default class Patterns {
   private updateTimelineGlobals = () => {
     const totalDur = this.g.tl.duration();
     this.g.tl.time(constants.tlMargin * totalDur);
-  }
-
-  private addContentAnimations = () => {
-    const transitions = constants.contentTransitions;
-    transitions.forEach(trans => {
-      const startPos = trans.start;
-      const dur = trans.end - trans.start
-      this.g.tl.add(TweenLite.to(cssRule, dur, {
-        cssRule: { backgroundColor: trans.color },
-        ease: Linear.easeNone
-      }), startPos);
-      this.g.tl.add(TweenLite.to(cssRule, dur, {
-        ease: Linear.easeNone
-      }), startPos);
-    })
   }
 
   private initializePatternAnimations = (payload: { patterns: PatternData[], setFrameTimingCaret?: boolean }) => {
@@ -85,6 +67,5 @@ export default class Patterns {
       this.g.tl.add(() => setFrameTimingCaret(-1), elapsed + 0.5);
     }
     this.updateTimelineGlobals();
-    this.addContentAnimations();
   }
 }

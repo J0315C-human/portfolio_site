@@ -36,7 +36,6 @@ body {
   position: absolute;
   inset: 0 calc(-1 * var(--paper-gutter));
   z-index: -1;
-  /* A literal color lets the original GSAP CSSRulePlugin interpolate it directly. */
   background-color: rgba(239, 238, 232, 0.90);
   pointer-events: none;
 }
