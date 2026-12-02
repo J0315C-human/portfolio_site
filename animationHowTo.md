@@ -71,9 +71,7 @@ Choose a **cursormode** from the dropdown, press `Q` to cycle forward, or press 
 | **large** | Six triangles across three rows and two columns. |
 | **left**, **right** | One triangle of the matching orientation. |
 | **left 2**, **right 2** | Up to five triangles of the matching orientation. Start the stamp on a triangle facing that way. |
-| **fill** | Click to recolor the connected region that matches the clicked triangle’s swatch. Connections follow shared edges. One **undo** reverses the fill, and dragging does not trigger more fills. |
-
-Brushes are clipped at the grid edges. [Brush shapes source](src/patterns/cursorTypes.ts)
+| **fill** | Click to fill a connected region. One **undo** reverses the whole fill. |
 
 ## Control the transition
 
@@ -138,5 +136,3 @@ Animations and grids share browser storage keys. Give them distinct names and re
 2. Use the returned string as the value of `pattern0` in [pattern0.ts](src/patterns/pattern0.ts).
 3. Run `npm run build:site`.
 4. Switch back to regular portfolio mode and scroll the page to see the animation. The public page maps scroll position to the animation timeline. [Public playback source](src/dom/handlers.ts)
-
-The walkthrough reflects the repository source. Its steps were not tested in an interactive browser session.
