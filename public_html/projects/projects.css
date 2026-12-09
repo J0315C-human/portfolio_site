@@ -135,6 +135,12 @@ img {
   margin-bottom: 2.5rem;
 }
 
+.project-cover > a {
+  display: block;
+  width: fit-content;
+  margin-inline: auto;
+}
+
 .project-cover img {
   margin-inline: auto;
   border: 1px solid var(--line);

@@ -479,7 +479,15 @@ dd {
   letter-spacing: -0.3px;
   margin: 6px 0 0;
 }
-.gallery-caption > span {
+.outlink-arrow {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 0.7em;
+  height: 0.7em;
+  background: currentColor;
+  clip-path: polygon(32% 0, 100% 0, 100% 68%, 85% 68%, 85% 26%, 11% 100%, 0 89%, 74% 15%, 32% 15%);
+}
+.gallery-caption > .outlink-arrow {
   color: var(--accent);
 }
 @media (max-width: 850px) {

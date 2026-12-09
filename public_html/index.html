@@ -48,7 +48,7 @@
     <h1>Full-stack engineer building <br>reliable software.</h1>
     <button class="hero-portrait" type="button" aria-label="Show next photo of Joel Schuman"><img src="images/me/1.jpg" alt="Joel Schuman" width="915" height="961"></button>
     <p class="lede">I’m Joel. For more than a decade, I’ve built new applications and shipped changes to live systems, from a trading platform to a legacy game engine. I communicate clearly and enjoy mentoring other developers.</p>
-    <div class="hero-links"><a class="button" href="#work">Explore selected work <span>↓</span></a><a href="mailto:foibles@gmail.com">Get in touch ↗</a></div>
+    <div class="hero-links"><a class="button" href="#work">Explore selected work <span>↓</span></a><a href="mailto:foibles@gmail.com">Get in touch <span class="outlink-arrow" aria-hidden="true"></span></a></div>
   </div>
   <div class="expertise"><span>Full-stack development</span><span>Production systems</span><span>Mentorship</span></div>
 </section>
@@ -78,7 +78,7 @@
     <h2>Kana Atelier</h2>
     <p>Practice reading Japanese hiragana and katakana with a quiz that adapts to the sounds you find difficult.</p>
     <div class="tags"><span>Web application</span><span>Adaptive practice</span><span>Accuracy analysis</span></div>
-    <a class="case-link" href="projects/kana-atelier.html">Explore the project ↗</a>
+    <a class="case-link" href="projects/kana-atelier.html">Explore the project <span class="outlink-arrow" aria-hidden="true"></span></a>
   </div>
   <div class="case-evidence">
     <a class="project-picture" href="projects/kana-atelier.html"><img src="images/kana-atelier.jpg" alt="Kana Atelier quiz with a kana prompt and a romaji answer field" width="960" height="600" loading="lazy"></a>
@@ -88,8 +88,8 @@
     </dl>
   </div>
 </article>
-<article class="case"><div class="case-intro"><p class="project-type">Commission</p><h2>An evolving audio system,<br>controlled in the browser.</h2><p>For Vancouver New Music’s Parallels 03, I translated an open-ended collaboration between musicians, writers, and visual artists into an interactive online experience.</p><div class="tags"><span>TypeScript</span><span>Tone.js</span><span>Pub/sub</span><span>AWS</span></div><a class="case-link" href="projects/parallels.html">Read the engineering brief ↗</a></div><div class="case-evidence"><a class="project-picture" href="projects/parallels.html"><img src="images/parallels.png" alt="Parallels 03 audio controls and geometric artwork" width="800" height="450" loading="lazy"></a><dl><div><dt>Audio graph</dt><dd>Connected playback, synthesis, and effects as a network of audio processing nodes.</dd></div><div><dt>Decoupled controls</dt><dd>Wrote a custom publish/subscribe system to connect dynamically rendered controls to effect parameters.</dd></div><div><dt>Deployment</dt><dd>Hosted the static build on S3, with CloudFront distribution and Route 53 DNS routing.</dd></div></dl></div></article>
-<article class="case"><div class="case-intro"><p class="project-type">Client work</p><h2>One presentation.<br>Two computers.<br>A shared timeline.</h2><p>A configurable presentation for a wall of 30 screens. On site, the installation turned out to run on two separate computers—each driving half the wall.</p><div class="tags"><span>React</span><span>TypeScript</span><span>WebSockets</span><span>GSAP</span></div><a class="case-link" href="projects/animated-presentation.html">Read the engineering brief ↗</a></div><div class="case-evidence"><a class="project-picture" href="projects/animated-presentation.html"><img src="images/presentation.png" alt="Configurable presentation rendered across animated charts and text" width="800" height="450" loading="lazy"></a><dl><div><dt>Synchronization</dt><dd>Used WebSocket communication to align the playback position of both instances.</dd></div><div><dt>Determinism</dt><dd>Replaced independent randomness with a seeded generator so procedural motion matched across displays.</dd></div><div><dt>Rendering</dt><dd>Projected rotating graphs into 2D SVG using linear algebra, avoiding a full 3D renderer.</dd></div></dl></div></article>
+<article class="case"><div class="case-intro"><p class="project-type">Commission</p><h2>An evolving audio system,<br>controlled in the browser.</h2><p>For Vancouver New Music’s Parallels 03, I translated an open-ended collaboration between musicians, writers, and visual artists into an interactive online experience.</p><div class="tags"><span>TypeScript</span><span>Tone.js</span><span>Pub/sub</span><span>AWS</span></div><a class="case-link" href="projects/parallels.html">Read the engineering brief <span class="outlink-arrow" aria-hidden="true"></span></a></div><div class="case-evidence"><a class="project-picture" href="projects/parallels.html"><img src="images/parallels.png" alt="Parallels 03 audio controls and geometric artwork" width="800" height="450" loading="lazy"></a><dl><div><dt>Audio graph</dt><dd>Connected playback, synthesis, and effects as a network of audio processing nodes.</dd></div><div><dt>Decoupled controls</dt><dd>Wrote a custom publish/subscribe system to connect dynamically rendered controls to effect parameters.</dd></div><div><dt>Deployment</dt><dd>Hosted the static build on S3, with CloudFront distribution and Route 53 DNS routing.</dd></div></dl></div></article>
+<article class="case"><div class="case-intro"><p class="project-type">Client work</p><h2>One presentation.<br>Two computers.<br>A shared timeline.</h2><p>A configurable presentation for a wall of 30 screens. On site, the installation turned out to run on two separate computers—each driving half the wall.</p><div class="tags"><span>React</span><span>TypeScript</span><span>WebSockets</span><span>GSAP</span></div><a class="case-link" href="projects/animated-presentation.html">Read the engineering brief <span class="outlink-arrow" aria-hidden="true"></span></a></div><div class="case-evidence"><a class="project-picture" href="projects/animated-presentation.html"><img src="images/presentation.png" alt="Configurable presentation rendered across animated charts and text" width="800" height="450" loading="lazy"></a><dl><div><dt>Synchronization</dt><dd>Used WebSocket communication to align the playback position of both instances.</dd></div><div><dt>Determinism</dt><dd>Replaced independent randomness with a seeded generator so procedural motion matched across displays.</dd></div><div><dt>Rendering</dt><dd>Projected rotating graphs into 2D SVG using linear algebra, avoiding a full 3D renderer.</dd></div></dl></div></article>
 </section>
 <section class="more" aria-labelledby="gallery-title">
   <div class="gallery-heading">
@@ -104,7 +104,7 @@
               <img src="images/spelly.png" alt="" width="640" height="420" loading="lazy">
               <p class="gallery-brief" id="gallery-brief-0">A roguelike deck-building prototype with spell combinations, magical runes, and a forest full of mushrooms.</p>
             </div>
-            <div class="gallery-caption"><div><span class="gallery-category">Game / Unity</span><h3>Spelly Forest</h3></div><span aria-hidden="true">↗</span></div>
+            <div class="gallery-caption"><div><span class="gallery-category">Game / Unity</span><h3>Spelly Forest</h3></div><span class="outlink-arrow" aria-hidden="true"></span></div>
           </a>
         </li>
         <li class="gallery-item">
@@ -113,7 +113,7 @@
               <img src="images/winterwizard.png" alt="" width="640" height="420" loading="lazy">
               <p class="gallery-brief" id="gallery-brief-1">Combine runes to cast spells in the strategy prototype that led to Spelly Forest.</p>
             </div>
-            <div class="gallery-caption"><div><span class="gallery-category">Game / Strategy</span><h3>Winter Wizard Battle</h3></div><span aria-hidden="true">↗</span></div>
+            <div class="gallery-caption"><div><span class="gallery-category">Game / Strategy</span><h3>Winter Wizard Battle</h3></div><span class="outlink-arrow" aria-hidden="true"></span></div>
           </a>
         </li>
         <li class="gallery-item">
@@ -122,7 +122,7 @@
               <img src="images/bleepbloop.png" alt="" width="640" height="420" loading="lazy">
               <p class="gallery-brief" id="gallery-brief-2">A rhythm-matching puzzle game where evolving chords and scales turn each level into an interactive piece of music.</p>
             </div>
-            <div class="gallery-caption"><div><span class="gallery-category">Game / Rhythm</span><h3>Bleep Bloop</h3></div><span aria-hidden="true">↗</span></div>
+            <div class="gallery-caption"><div><span class="gallery-category">Game / Rhythm</span><h3>Bleep Bloop</h3></div><span class="outlink-arrow" aria-hidden="true"></span></div>
           </a>
         </li>
         <li class="gallery-item">
@@ -131,40 +131,22 @@
               <img src="images/GaleShapley.png" alt="" width="640" height="420" loading="lazy">
               <p class="gallery-brief" id="gallery-brief-stable-matching">An implementation of Gale–Shapley: pair two groups by preference while ensuring no pair would prefer each other to their assigned partners.</p>
             </div>
-            <div class="gallery-caption"><div><span class="gallery-category">Algorithms / Matching</span><h3>Stable matching</h3></div><span aria-hidden="true">↗</span></div>
-          </a>
-        </li>
-        <li class="gallery-item">
-          <a class="gallery-card" href="projects/cellular-automata.html" aria-describedby="gallery-brief-cellular-automata">
-            <div class="gallery-visual">
-              <img src="images/ca.png" alt="" width="640" height="420" loading="lazy">
-              <p class="gallery-brief" id="gallery-brief-cellular-automata">Extend a two-state cellular model with multiple states and transition rules, exploring how local decisions produce global behavior.</p>
-            </div>
-            <div class="gallery-caption"><div><span class="gallery-category">Simulation / Cellular automata</span><h3>Cellular automata</h3></div><span aria-hidden="true">↗</span></div>
-          </a>
-        </li>
-        <li class="gallery-item">
-          <a class="gallery-card" href="#home" aria-describedby="gallery-brief-10">
-            <div class="gallery-visual">
-              <img src="images/bg.png" alt="" width="640" height="420" loading="lazy">
-              <p class="gallery-brief" id="gallery-brief-10">Hundreds of triangle animations sequenced on a GSAP timeline, with playback tied to vertical scroll.</p>
-            </div>
-            <div class="gallery-caption"><div><span class="gallery-category">Animation / Canvas</span><h3>This Site’s Background</h3></div><span aria-hidden="true">↗</span></div>
+            <div class="gallery-caption"><div><span class="gallery-category">Algorithms / Matching</span><h3>Stable matching</h3></div><span class="outlink-arrow" aria-hidden="true"></span></div>
           </a>
         </li>
         <li class="gallery-item">
           <a class="gallery-card" href="projects/other-experiments-and-art.html" aria-describedby="gallery-brief-other-experiments">
             <div class="gallery-visual">
               <img src="images/other-experiments-and-art.jpg" alt="" width="1080" height="800" loading="lazy">
-              <p class="gallery-brief" id="gallery-brief-other-experiments">Eight projects spanning browser demos, webcomics, animation, and music.</p>
+              <p class="gallery-brief" id="gallery-brief-other-experiments">Ten projects spanning browser demos, webcomics, animation, and music.</p>
             </div>
-            <div class="gallery-caption"><div><span class="gallery-category">Projects</span><h3>Other experiments and art</h3></div><span aria-hidden="true">↗</span></div>
+            <div class="gallery-caption"><div><span class="gallery-category">Projects</span><h3>Other experiments and art</h3></div><span class="outlink-arrow" aria-hidden="true"></span></div>
           </a>
         </li>
     </ul>
   </div>
 </section>
-<footer id="contact"><p class="eyebrow">Contact</p><h2>Working on something fun?<br>Let's chat!</h2><a class="email" href="mailto:foibles@gmail.com">foibles@gmail.com ↗</a><div class="footer-bottom"><span>Joel Schuman / Software engineer</span><a href="#home">Back to top ↑</a></div></footer>
+<footer id="contact"><p class="eyebrow">Contact</p><h2>Working on something fun?<br>Let's chat!</h2><a class="email" href="mailto:foibles@gmail.com">foibles@gmail.com <span class="outlink-arrow" aria-hidden="true"></span></a><div class="footer-bottom"><span>Joel Schuman / Software engineer</span><a href="#home">Back to top ↑</a></div></footer>
 </main></div>
 			</div>
 		</div>
