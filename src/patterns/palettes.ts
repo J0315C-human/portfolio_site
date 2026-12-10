@@ -144,14 +144,3 @@ export const pattern0Palette = {
   colors: homepageColors,
   rowShades: [color1, color2, color3, color4, color5, color6],
 };
-
-// Palette entries follow the encoded color IDs, starting with the background.
-export const projectPalette = [
-  '#f7f6f2',
-  '#ded4d4',
-  '#faf1ea',
-  '#634c35',
-  '#ffdab4',
-  '#b8dbc2',
-  '#d8d1c0',
-];

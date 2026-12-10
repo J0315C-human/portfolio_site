@@ -2,7 +2,8 @@ import EventChannel from '../editor/EventChannel';
 import Globals from '../globals';
 import Deserializer from '../editor/deserializer';
 import Patterns from '../patterns';
-import { projectPalette } from '../patterns/palettes';
+import { pattern0 } from '../patterns/pattern0';
+import { pattern0Palette } from '../patterns/palettes';
 import Triangles from './triangles';
 
 declare const ResizeObserver: {
@@ -10,11 +11,12 @@ declare const ResizeObserver: {
 };
 
 export async function startProjectBackground(surface: HTMLElement) {
+  const palette = pattern0Palette.colors;
   const slug = surface.dataset.projectBackground;
   let pattern: string;
   try {
     const animation = await import(/* webpackChunkName: "project-[request]" */ `../patterns/projects/${slug}.ts`);
-    pattern = animation.default;
+    pattern = animation.default || pattern0;
   } catch (error) {
     console.warn(`Could not load the background animation for ${slug}.`, error);
     return;
@@ -45,10 +47,10 @@ export async function startProjectBackground(surface: HTMLElement) {
       globals.pageWidth = width;
       globals.pageHeight = height;
       globals.getGlobalSizingFromWindow();
-      triangles.initializeProjectCanvas(projectPalette[0]);
+      triangles.initializeProjectCanvas(palette[0]);
       events.dispatch({
         type: 'load_animation_file_to_timeline',
-        payload: { encodedSlug: pattern, palette: projectPalette }
+        payload: { encodedSlug: pattern, palette }
       });
       lastProgress = -1;
       initialized = true;

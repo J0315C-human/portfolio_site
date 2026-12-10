@@ -17,3 +17,49 @@ h2 {
   --line: #6e786e;
   --accent: #315f4c;
 }
+
+.page-shell {
+  --paper-gutter: 64px;
+  --section-gap: 28px;
+  width: min(1088px, calc(100% - 128px));
+  margin: 36px auto 100px;
+  color: var(--ink);
+  padding: 0 var(--paper-gutter);
+}
+/* Separate paper surfaces leave the animation exposed between sections.
+   Only the paper is translucent; text and project images stay fully opaque. */
+.site-header,
+.page-shell main > section,
+.page-shell main > footer,
+.project-paper {
+  position: relative;
+  isolation: isolate;
+}
+.site-header::before,
+.page-shell main > section::before,
+.page-shell main > footer::before,
+.project-paper::before {
+  content: "";
+  position: absolute;
+  inset: 0 calc(-1 * var(--paper-gutter));
+  z-index: -1;
+  background-color: rgba(239, 238, 232, 0.90);
+  pointer-events: none;
+}
+
+@media (max-width: 850px) {
+  .page-shell {
+    --paper-gutter: 30px;
+    width: calc(100% - 56px);
+    margin-top: 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .page-shell {
+    --paper-gutter: 22px;
+    --section-gap: 20px;
+    width: calc(100% - 24px);
+    margin: 12px auto 60px;
+  }
+}
