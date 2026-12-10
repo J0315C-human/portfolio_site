@@ -1,5 +1,4 @@
 import EventChannel from './EventChannel';
-import '../assets/editor.css';
 import Elements from './elements';
 import Globals from '../globals';
 import { TimingFunctionName, FrameWithGrid, FrameTimingRowObject } from './typings';

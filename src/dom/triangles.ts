@@ -71,6 +71,14 @@ export default class Triangles {
     }
   }
 
+  initializeProjectCanvas = (background: string) => {
+    this.initCanvasSizing();
+    this.setInitialCanvasSizing();
+    this.createCanvasTriangles(background);
+    this.canvasCtx.fillStyle = background;
+    this.canvasCtx.fillRect(0, 0, this.canvas.width, this.canvas.height);
+  };
+
   setSvgSizing = () => {
     const { pageHeight, pageWidth } = this.g;
     const rootGroup = this.rootGroup;
@@ -122,7 +130,7 @@ export default class Triangles {
     }
   }
 
-  private createCanvasTriangles = () => {
+  private createCanvasTriangles = (background = constants.colors[0]) => {
     const { nRows, nCols } = this.g;
     this.canvasTriangles = [];
     for (let j = 0; j < nRows; j++) {
@@ -132,7 +140,7 @@ export default class Triangles {
         const evenCol = i % 2 === 0;
         const isLeft = evenRow ? evenCol : !evenCol;
         const canvasTriangle: CanvasTriangle = {
-          isLeft, color: constants.colors[0], drawnColor: '', lastDraw: 0 
+          isLeft, color: background, drawnColor: '', lastDraw: 0
         }
         row.push(canvasTriangle);
       }
@@ -182,7 +190,7 @@ export default class Triangles {
     })
   }
 
-  private drawCanvasTriangles = () => {
+  drawCanvasTriangles = () => {
     const ctx = this.canvasCtx;
     const now = Date.now();
     const redrawTime = 200;

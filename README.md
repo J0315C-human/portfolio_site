@@ -8,6 +8,10 @@ Preview the portfolio with `npm run serve-static`. Feature pages live at
 palette in `public_html/site-theme.css`. Keep the homepage links pointed at
 these feature pages. Add feature-only images under `projects/media/<slug>/`.
 
+Project background animations live in `src/patterns/projects/<slug>.ts` and
+share the project palette in `src/patterns/palettes.ts`. Run `npm run build:site`
+to refresh the shared bundle and the animation chunks in `public_html/animations/`.
+
 The feature pages and their local media are versioned here. Launch links use the
 existing demo builds under `public_html/with/` and `public_html/where/`. Copy
 those builds from the existing site into a fresh checkout when testing demos

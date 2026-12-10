@@ -28,12 +28,12 @@ export default class Globals {
 
   private IDEAL_NUM_TRIANGLES: number;
 
-  constructor() {
+  constructor(projectPage = false) {
 
     const pageWidth = document.getElementById("outer").clientWidth;
     const pageHeight = document.getElementById("outer").clientHeight;
 
-    const runEditor = window.localStorage.getItem("editor");
+    const runEditor = projectPage ? null : window.localStorage.getItem("editor");
     this.mode = (runEditor && runEditor === 'true') ? 'editor' : 'normal';
 
     this.pageWidth = pageWidth;

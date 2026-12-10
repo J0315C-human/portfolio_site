@@ -20,6 +20,7 @@ module.exports = {
   output: {
     path: outPath,
     filename: 'bundle.js',
+    chunkFilename: 'animations/[name].[contenthash:12].js',
     publicPath: ''
   },
   target: 'web',

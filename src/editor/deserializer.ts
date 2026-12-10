@@ -5,7 +5,6 @@ import { decompressDeltasToArrayArrayFromLeft } from "./deltas";
 import Globals from "../globals";
 import EventChannel from "./EventChannel";
 import { getTimingFunctionNameFromCode } from "../patterns/timingFunctions";
-import { pattern0 } from "../patterns/pattern0";
 
 const unslugFrame = (slug: AnimationSlug): CompressedFrameType => slug.includes('^') || slug.includes('<')
   ? unslugFrameWithGrid(slug)
@@ -134,9 +133,11 @@ export default class Deserializer {
     })
   }
 
-  private loadAnimationToTimelineFromFile = (): void => {
+  private loadAnimationToTimelineFromFile = (
+    payload: { encodedSlug: AnimationSlugEncoded; palette?: string[] }
+  ): void => {
     const { nRows, nCols } = this.g;
-    const encodedSlug = pattern0;
+    const { encodedSlug, palette } = payload;
     const frames = getFramesWithGridsFromSlugs(encodedSlug, nRows, nCols);
 
     const framesRetiled = frames.map(frame => ({
@@ -145,7 +146,7 @@ export default class Deserializer {
     }));
     this.eventChannel.dispatch({
       type: 'patterns_init',
-      payload: { patterns: getPatternsFromFrames(framesRetiled, this.g) },
+      payload: { patterns: getPatternsFromFrames(framesRetiled, this.g, palette) },
     })
   }
 

@@ -17,9 +17,9 @@ class EventChannel {
   subscribers: ActionSubscriber[];
   eventsSubscribed: string[];
 
-  constructor() {
+  constructor(listenForKeys = true) {
     this.subscribers = [];
-    this.addKeyEventSources();
+    if (listenForKeys) this.addKeyEventSources();
     this.eventsSubscribed = [];
   }
 
