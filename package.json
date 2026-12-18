@@ -10,6 +10,7 @@
     "build": "node --openssl-legacy-provider ./node_modules/webpack/bin/webpack.js -p --progress --colors",
     "build:site": "npm run build && cp -R dist/animations public_html/ && cp dist/bundle.js dist/bundle.js.map dist/bgAnimation.css public_html/",
     "serve-static": "cd ./public_html && python3 -m http.server 8000",
+    "serve-hot": "node --openssl-legacy-provider ./node_modules/webpack-dev-server/bin/webpack-dev-server.js --config webpack.serve-hot.js --mode development --port 8000",
     "format": "prettier --write \"src/**/*.{ts,tsx,css}\""
   },
   "license": "MIT",

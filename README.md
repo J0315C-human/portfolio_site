@@ -3,7 +3,9 @@ it only contains Typescript now. And the dev scripts, hot reloading, build tools
 
 ## Project pages
 
-Preview the portfolio with `npm run serve-static`. Feature pages live at
+Preview the portfolio at `http://localhost:8000` with `npm run serve-hot` for
+automatic browser reloads and animation rebuilds, or `npm run serve-static` for
+a plain static preview. Feature pages live at
 `public_html/projects/<slug>.html` and share `projects.css` and the homepage
 palette in `public_html/site-theme.css`. Keep the homepage links pointed at
 these feature pages. Add feature-only images under `projects/media/<slug>/`.
