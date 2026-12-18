@@ -11,11 +11,18 @@ h2 {
 }
 
 :root {
-  --paper: #efeee8;
-  --ink: #232d2a;
-  --muted: #59635d;
-  --line: #6e786e;
-  --accent: #315f4c;
+  --paper: #121614;
+  --ink: #efeee8;
+  --muted: #dbded2;
+  --line: #838477;
+  --accent: #f0e18c;
+  --heading: #eae0a9;
+}
+
+.page-shell h1,
+.page-shell h2,
+.page-shell .eyebrow {
+  color: var(--heading);
 }
 
 .page-shell {
@@ -43,7 +50,8 @@ h2 {
   position: absolute;
   inset: 0 calc(-1 * var(--paper-gutter));
   z-index: -1;
-  background-color: rgba(239, 238, 232, 0.90);
+  background-color: var(--paper);
+  opacity: 0.85;
   pointer-events: none;
 }
 
