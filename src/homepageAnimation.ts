@@ -10,7 +10,6 @@ import { pattern0 } from './patterns/pattern0';
 
 export function startHomepageAnimation() {
   // other classes should only depend on these:
-  const el = new Elements();
   const ec = new EventChannel();
   const g = new Globals();
   // -- use event passing!
@@ -38,7 +37,7 @@ export function startHomepageAnimation() {
     }
   } else {
     g.renderType = 'svg';
-    const editor = new Editor(ec, el, g);
+    const editor = new Editor(ec, new Elements(), g);
 
     editor.initialize();
   }

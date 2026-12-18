@@ -33,8 +33,8 @@ export default class Globals {
     const pageWidth = document.getElementById("outer").clientWidth;
     const pageHeight = document.getElementById("outer").clientHeight;
 
-    const runEditor = projectPage ? null : window.localStorage.getItem("editor");
-    this.mode = (runEditor && runEditor === 'true') ? 'editor' : 'normal';
+    const editorRoute = /^\/editor(?:\/(?:index\.html)?)?$/.test(window.location.pathname);
+    this.mode = !projectPage && editorRoute ? 'editor' : 'normal';
 
     this.pageWidth = pageWidth;
     this.pageHeight = pageHeight;

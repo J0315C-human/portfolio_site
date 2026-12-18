@@ -12,24 +12,12 @@ Paint the triangle grid, commit your changes as frames, and choose how each tran
 
 ## Open the editor
 
-1. Run `npm run serve-static` from the repo and open `http://localhost:8000`.
-2. Open the browser’s developer console and run:
+1. Run `npm run serve-static` or `npm run serve-hot` from the repo and open `http://localhost:8000/editor/`.
+2. Click the page. Press `A` to show or hide the toolbox, or `T` to move it clockwise through the four corners.
 
-   ```js
-   localStorage.setItem('editor', 'true');
-   location.reload();
-   ```
+To return to the regular portfolio, open `http://localhost:8000/`.
 
-3. Close the console and click the page. Press `A` to show or hide the toolbox, or `T` to move it clockwise through the four corners.
-
-To return to the regular portfolio, run the following in the developer console.
-
-```js
-localStorage.removeItem('editor');
-location.reload();
-```
-
-The mode and saved work belong to the browser profile and origin. Use the same hostname and port when you come back. [Editor mode source](src/globals.ts)
+Saved work belongs to the browser profile and origin. Use the same hostname and port when you come back. [Editor mode source](src/globals.ts)
 
 ## Make your first animation
 
