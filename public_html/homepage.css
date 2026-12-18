@@ -34,7 +34,6 @@ body {
   justify-content: space-between;
   gap: 24px;
   padding: 30px 0;
-  border-bottom: 1px solid var(--line);
 }
 .wordmark {
   font-size: 17px;
@@ -91,7 +90,7 @@ nav a:hover,
   width: 100%;
   padding: 0;
   overflow: hidden;
-  border: 1px solid var(--line);
+  border: 2px solid var(--heading);
   border-radius: 50%;
   background: var(--paper);
   cursor: pointer;
@@ -221,6 +220,9 @@ h1 {
   padding: 48px 0 64px;
   border-bottom: 1px solid var(--line);
 }
+.case:last-child {
+  border-bottom: 0;
+}
 .project-type {
   font-size: 9px;
   letter-spacing: 0.6px;
@@ -291,7 +293,6 @@ dd {
   display: block;
   min-width: 0;
   padding: 45px 0 80px;
-  border-top: 1px solid var(--ink);
 }
 .more h2 {
   font-size: 30px;
@@ -516,7 +517,6 @@ dd {
   }
 }
 footer {
-  border-top: 1px solid var(--ink);
   padding: 27px 0 18px;
 }
 footer h2 {

@@ -40,9 +40,10 @@ export default class WindowHandler {
       return;
     }
     this.g.lastUpdate = now;
-    const newScrollPos = 
-      e.target.scrollTop / (e.target.scrollHeight - e.target.clientHeight);
-    this.g.scrollPos = newScrollPos;
+    const scrollRange = e.target.scrollHeight - e.target.clientHeight;
+    // Mobile overscroll can report positions outside the scrollable range.
+    this.g.scrollPos =
+      scrollRange <= 0 ? 0 : Math.max(0, Math.min(1, e.target.scrollTop / scrollRange));
     // kick off all the expensive rendering in a RAF
     window.requestAnimationFrame(this.scrollHandler);
   };
