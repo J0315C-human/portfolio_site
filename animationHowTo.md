@@ -124,3 +124,21 @@ Animations and grids share browser storage keys. Give them distinct names and re
 2. Use the returned string as the value of `pattern0` in [pattern0.ts](src/patterns/pattern0.ts).
 3. Run `npm run build:site`.
 4. Switch back to regular portfolio mode and scroll the page to see the animation. The public page maps scroll position to the animation timeline. [Public playback source](src/dom/handlers.ts)
+
+### Set the animation range for each page
+
+Edit the `id="outer"` background element in the page's HTML. Set
+`data-animation-start` and `data-animation-end` to fractions of the full
+animation duration, from `0` (beginning) to `1` (end).
+
+For example, two pages can use the same `data-project-background` animation
+with different ranges.
+
+- First half — `data-animation-start="0" data-animation-end="0.5"`
+- Second half — `data-animation-start="0.5" data-animation-end="1"`
+
+Scroll from the top to the bottom of the page to play its selected range.
+Equal values hold a single point, and an end below the start plays in reverse.
+Project pages default to 0.12–1 to skip the opening blank grid.
+The homepage defaults to 0–1. These HTML settings can be changed without
+rebuilding the animation.

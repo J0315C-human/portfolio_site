@@ -5,12 +5,14 @@ import Patterns from '../patterns';
 import { pattern0 } from '../patterns/pattern0';
 import { pattern0Palette } from '../patterns/palettes';
 import Triangles from './triangles';
+import { getAnimationRange } from './animationRange';
 
 declare const ResizeObserver: {
   new (callback: () => void): { observe(target: Element): void };
 };
 
 export async function startProjectBackground(surface: HTMLElement) {
+  const animationProgress = getAnimationRange(surface, 0.12);
   const palette = pattern0Palette.colors;
   const slug = surface.dataset.projectBackground;
   let pattern: string;
@@ -64,8 +66,7 @@ export async function startProjectBackground(surface: HTMLElement) {
     if (progress === lastProgress) return;
     lastProgress = progress;
 
-    // Skip the opening blank grid so the motif is visible before scrolling.
-    const time = (0.12 + 0.88 * progress) * globals.tl.duration();
+    const time = animationProgress(progress) * globals.tl.duration();
     globals.tl.time(time);
     triangles.drawCanvasTriangles();
     triangles.canvas.hidden = false;

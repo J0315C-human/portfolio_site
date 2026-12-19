@@ -1,5 +1,6 @@
 import Globals from "../globals";
 import constants from "../constants";
+import { getAnimationRange } from './animationRange';
 
 const outer = document.getElementById("outer");
 const svgRootGroup = document.getElementById("rootGroup");
@@ -8,6 +9,7 @@ const canvas = document.getElementById("canvas") as HTMLCanvasElement;
 export default class WindowHandler {
   g: Globals;
   tid: number;
+  private animationProgress = getAnimationRange(outer, constants.tlMargin, 1 - constants.tlMargin);
   constructor(globals: Globals) {
     this.g = globals;
     this.tid = 0;
@@ -25,7 +27,7 @@ export default class WindowHandler {
   // set scroll handler
   private scrollHandler = () => {
     const { tl, scrollPos } = this.g;
-    tl.time((constants.tlMargin + scrollPos * constants.tlActiveArea) * tl.duration());
+    tl.time(this.animationProgress(scrollPos) * tl.duration());
   };
 
   private scrollHandlerThrottled = (e: any) => {
@@ -49,7 +51,9 @@ export default class WindowHandler {
   };
 
   setScrollAndResizeHandlers = () => {
-    document.getElementById("scrollOuter").onscroll = this.scrollHandlerThrottled;
+    const scroller = document.getElementById("scrollOuter");
+    scroller.onscroll = this.scrollHandlerThrottled;
+    this.scrollHandlerThrottled({ target: scroller });
     window.onresize = this.resizeHandler;
   }
 
