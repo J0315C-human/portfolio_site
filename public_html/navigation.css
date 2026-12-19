@@ -50,6 +50,13 @@ body {
   pointer-events: none;
   will-change: transform;
   scroll-behavior: auto;
+  scrollbar-color: transparent transparent;
+}
+
+#navigation-stage.is-turning .navigation-face::-webkit-scrollbar-thumb,
+#navigation-stage.is-turning .navigation-face::-webkit-scrollbar-track,
+#navigation-stage.is-turning .navigation-face::-webkit-scrollbar-corner {
+  background: transparent;
 }
 
 .navigation-face .scroll-inner {

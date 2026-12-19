@@ -4,7 +4,7 @@ declare const ResizeObserver: {
   new (callback: () => void): { observe(target: Element): void; disconnect(): void };
 };
 
-const duration = 350;
+const duration = 900;
 const pagePath = (url: URL) => url.pathname.replace(/\/index\.html$/, '/');
 
 function isPortfolioPage(url: URL) {
@@ -94,7 +94,7 @@ function rotateFaces(
     const frame = (now: number) => {
       if (started === undefined) started = now;
       const elapsed = Math.min(1, (now - started) / duration);
-      const progress = elapsed * elapsed * (3 - 2 * elapsed);
+      const progress = 1 - Math.pow(1 - elapsed, 6);
       positionFaces(progress);
       background.turn(progress);
       if (elapsed < 1) {
