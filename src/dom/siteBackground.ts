@@ -34,7 +34,6 @@ class BackgroundTimeline {
   constructor(public slug: string, private pattern: string) {
     this.canvas = document.createElement('canvas');
     this.globals = new Globals(true);
-    this.globals.distortType = slug ? 'none' : 'center';
     this.events = new EventChannel(false);
     this.triangles = new Triangles(this.globals, this.events, this.canvas);
     new Patterns(this.globals, this.events);
@@ -171,11 +170,7 @@ export class SiteBackground {
       this.ctx.drawImage(this.active.canvas, 0, 0);
       return;
     }
-    // Move the homepage's curved grid toward the project grid while mixing matching triangles.
-    const fromDistortion = this.active.slug ? 0 : 1;
-    const toDistortion = this.next.slug ? 0 : 1;
-    this.active.globals.centerDistortion =
-      fromDistortion + (toDistortion - fromDistortion) * progress;
+    // The grid geometry is shared by every page, so only triangle colors change.
     const triangles = this.active.triangles;
     triangles.canvasCtx.fillStyle = pattern0Palette.colors[0];
     triangles.canvasCtx.fillRect(0, 0, this.active.canvas.width, this.active.canvas.height);

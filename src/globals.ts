@@ -25,7 +25,6 @@ export default class Globals {
     rTriConfig: TriangleConfig;
   }
   distortType: 'center' | 'squirm' | 'rotate' | 'none';
-  centerDistortion?: number;
 
   constructor(projectPage = false) {
 

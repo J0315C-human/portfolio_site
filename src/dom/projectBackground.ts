@@ -25,7 +25,6 @@ export async function startProjectBackground(surface: HTMLElement) {
   }
 
   const globals = new Globals(true);
-  globals.distortType = 'none';
   const events = new EventChannel(false);
   const triangles = new Triangles(globals, events);
   if (!triangles.canvasCtx) return;
