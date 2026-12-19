@@ -26,10 +26,10 @@ export default class Triangles {
   rowHeightCanvas: number;
   leftTrianglePath: { x: number, y: number }[];
   rightTrianglePath: { x: number, y: number }[];
-  constructor(globals: Globals, eventChannel: EventChannel) {
+  constructor(globals: Globals, eventChannel: EventChannel, canvas?: HTMLCanvasElement) {
     this.g = globals;
     this.rootGroup = document.getElementById("rootGroup");
-    this.canvas = document.getElementById("canvas") as HTMLCanvasElement;
+    this.canvas = canvas || document.getElementById("canvas") as HTMLCanvasElement;
     this.canvasCtx = this.canvas.getContext('2d', { alpha: false });
     this.triangles = [];
     this.canvasTriangles = [];

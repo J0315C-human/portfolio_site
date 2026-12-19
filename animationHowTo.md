@@ -123,7 +123,7 @@ Animations and grids share browser storage keys. Give them distinct names and re
 
 2. Use the returned string as the value of `pattern0` in [pattern0.ts](src/patterns/pattern0.ts).
 3. Run `npm run build:site`.
-4. Switch back to regular portfolio mode and scroll the page to see the animation. The public page maps scroll position to the animation timeline. [Public playback source](src/dom/handlers.ts)
+4. Switch back to regular portfolio mode and scroll the page to see the animation. The public page maps scroll position to the animation timeline. [Public playback source](src/dom/siteBackground.ts)
 
 ### Set the animation range for each page
 

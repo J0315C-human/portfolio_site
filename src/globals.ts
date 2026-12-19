@@ -25,8 +25,7 @@ export default class Globals {
     rTriConfig: TriangleConfig;
   }
   distortType: 'center' | 'squirm' | 'rotate' | 'none';
-
-  private IDEAL_NUM_TRIANGLES: number;
+  centerDistortion?: number;
 
   constructor(projectPage = false) {
 
@@ -38,7 +37,6 @@ export default class Globals {
 
     this.pageWidth = pageWidth;
     this.pageHeight = pageHeight;
-    this.IDEAL_NUM_TRIANGLES = 800 + (pageWidth * pageHeight) / 8000;
     this.isMobile = pageHeight > pageWidth;
     // start everything at maximums
     const initialFit = {
@@ -84,7 +82,8 @@ export default class Globals {
 
   // get a relatively equal number of triangles for any aspect ratio
   getBestFit = (): CoordFit => {
-    const { pageHeight, IDEAL_NUM_TRIANGLES } = this;
+    const { pageWidth, pageHeight } = this;
+    const idealNumTriangles = 800 + (pageWidth * pageHeight) / 8000;
     const nRowsForXCols = (cols: number, scale: number) => Math.ceil(pageHeight / (constants.triangleRelHeight * scale)) + 1;
 
     const firstScale = this.getScaleForXCols(constants.minCols);
@@ -93,12 +92,12 @@ export default class Globals {
       cols: constants.minCols,
       rows: firstRows,
       scale: firstScale,
-      distFromIdeal: Math.abs(constants.minCols * firstRows - IDEAL_NUM_TRIANGLES)
+      distFromIdeal: Math.abs(constants.minCols * firstRows - idealNumTriangles)
     };
     for (let cols = constants.minCols + 1; cols <= constants.maxCols; cols++) {
       const scale = this.getScaleForXCols(cols);
       const rows = nRowsForXCols(cols, scale);
-      const distFromIdeal = Math.abs(cols * rows - IDEAL_NUM_TRIANGLES);
+      const distFromIdeal = Math.abs(cols * rows - idealNumTriangles);
       if (!bestFit || ((distFromIdeal < bestFit.distFromIdeal) && (rows <= constants.maxRows))) {
         bestFit = { cols, rows, distFromIdeal, scale };
       }

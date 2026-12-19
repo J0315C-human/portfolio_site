@@ -66,7 +66,8 @@ const _offsetMultipliers = {
   squirmXCorrect: 1.01,
 };
 export const addPositionDistortion = (x: number, y: number, triangleWidth: number, g: Globals) => {
-  if (g.distortType === 'center'){
+  if (g.distortType === 'center' || g.centerDistortion !== undefined){
+    const strength = g.centerDistortion === undefined ? 1 : g.centerDistortion;
     const midWidth = g.pageWidth / 2;
     const midHeight = g.pageHeight / 2;
     const xDist = midWidth - x;
@@ -75,8 +76,8 @@ export const addPositionDistortion = (x: number, y: number, triangleWidth: numbe
     const magnitude = Math.sqrt(Math.pow(xDist, 2) + Math.pow(yDist, 2));
     const mult = magnitude / maxMagnitude;
     return {
-      x: (x + xDist * mult * _offsetMultipliers.center) + xDist * _offsetMultipliers.centerCorrect,
-      y: (y + yDist * mult * _offsetMultipliers.center) + yDist * _offsetMultipliers.centerCorrect,
+      x: x + strength * (xDist * mult * _offsetMultipliers.center + xDist * _offsetMultipliers.centerCorrect),
+      y: y + strength * (yDist * mult * _offsetMultipliers.center + yDist * _offsetMultipliers.centerCorrect),
     }
   } else if (g.distortType === 'squirm') {
     const rand = new Random(Math.floor(x * y))
