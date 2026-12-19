@@ -4,7 +4,7 @@ declare const ResizeObserver: {
   new (callback: () => void): { observe(target: Element): void; disconnect(): void };
 };
 
-const duration = 400;
+const duration = 350;
 const pagePath = (url: URL) => url.pathname.replace(/\/index\.html$/, '/');
 
 function isPortfolioPage(url: URL) {
@@ -23,8 +23,8 @@ function absolutizeLinks(face: HTMLElement, url: URL) {
   });
 }
 
-function scrollToLocation(face: HTMLElement, url: URL, position?: number) {
-  face.style.setProperty('scroll-behavior', 'auto');
+function scrollToLocation(face: HTMLElement, url: URL, position?: number, smooth = false) {
+  if (!smooth) face.style.setProperty('scroll-behavior', 'auto');
   if (position !== undefined) {
     face.scrollTop = position;
   } else {
@@ -41,7 +41,7 @@ function scrollToLocation(face: HTMLElement, url: URL, position?: number) {
       ? target.getBoundingClientRect().top - face.getBoundingClientRect().top + face.scrollTop
       : 0;
   }
-  face.style.removeProperty('scroll-behavior');
+  if (!smooth) face.style.removeProperty('scroll-behavior');
 }
 
 function rotateFaces(
@@ -183,9 +183,14 @@ export async function startSiteNavigation(stage: HTMLElement, surface: HTMLEleme
     positions.set(index, face.scrollTop);
     if (pagePath(url) === pagePath(currentUrl) && url.search === currentUrl.search) {
       if (fromHistory) index = historyIndex;
-      else addHistory(url);
+      else if (url.href !== currentUrl.href) addHistory(url);
       currentUrl = url;
-      scrollToLocation(face, url, fromHistory ? positions.get(index) : undefined);
+      scrollToLocation(
+        face,
+        url,
+        fromHistory ? positions.get(index) : undefined,
+        !fromHistory && !reducedMotion.matches
+      );
       onScroll();
       return;
     }
@@ -236,7 +241,7 @@ export async function startSiteNavigation(stage: HTMLElement, surface: HTMLEleme
       if (!fromHistory) addHistory(url);
       else if (fromHistory) index = historyIndex;
       currentUrl = url;
-      background.begin(targetAnimation, incoming);
+      background.begin(targetAnimation, incoming, direction);
       incoming.style.visibility = '';
       face.setAttribute('inert', '');
       face.setAttribute('aria-hidden', 'true');
@@ -303,7 +308,7 @@ export async function startSiteNavigation(stage: HTMLElement, surface: HTMLEleme
     const url = new URL(anchor.href);
     if (!isPortfolioPage(url)) return;
     event.preventDefault();
-    if (!busy && url.href !== currentUrl.href) navigate(url);
+    if (!busy) navigate(url);
   });
   window.addEventListener('popstate', handleHistory);
   await ready;

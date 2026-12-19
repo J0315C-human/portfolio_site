@@ -7,6 +7,10 @@ import { pattern0 } from '../patterns/pattern0';
 import { pattern0Palette } from '../patterns/palettes';
 import Triangles from './triangles';
 import { getAnimationRange } from './animationRange';
+import { addPositionDistortion } from '../utils';
+
+// Each triangle fades as the horizontal swipe passes its center.
+const swipeFade = 0.56 * (2 / 3);
 
 export interface PageAnimation {
   slug: string;
@@ -74,11 +78,8 @@ export class SiteBackground {
   private ctx = this.canvas.getContext('2d', { alpha: false });
   private active: BackgroundTimeline;
   private next: BackgroundTimeline;
-  private lastProgress = 0;
-  private startProgress = 0;
-  private targetProgress = 0;
   private turning = false;
-  private colorPairs: { from: number[]; to: number[] }[][];
+  private colorPairs: { from: number[]; to: number[]; start: number }[][];
   private reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   constructor(private animation: PageAnimation, private scroller: HTMLElement) {}
@@ -109,8 +110,7 @@ export class SiteBackground {
 
   render = () => {
     if (!this.active || this.turning) return;
-    this.lastProgress = this.scrollProgress(this.animation, this.scroller);
-    this.active.render(this.lastProgress);
+    this.active.render(this.scrollProgress(this.animation, this.scroller));
     this.ctx.drawImage(this.active.canvas, 0, 0);
     this.canvas.hidden = false;
   };
@@ -133,7 +133,7 @@ export class SiteBackground {
     this.next = undefined;
   }
 
-  begin(animation: PageAnimation, scroller: HTMLElement) {
+  begin(animation: PageAnimation, scroller: HTMLElement, direction: number) {
     if (
       this.active.canvas.width !== document.getElementById('outer').clientWidth ||
       this.active.canvas.height !== document.getElementById('outer').clientHeight
@@ -142,44 +142,58 @@ export class SiteBackground {
     }
     this.render();
     this.turning = true;
-    this.startProgress = this.lastProgress;
-    this.targetProgress = this.scrollProgress(animation, scroller);
-    if (this.next) {
-      if (
-        this.next.canvas.width !== this.active.canvas.width ||
-        this.next.canvas.height !== this.active.canvas.height
-      ) {
-        this.next.resize();
-      }
-      this.next.render(this.targetProgress);
-      const parseColor = (ColorPropsPlugin as any).parseColor as (color: string) => number[];
-      this.colorPairs = this.active.triangles.canvasTriangles.map((row, j) =>
-        row.map((triangle, i) => ({
-          from: parseColor(triangle.color),
-          to: parseColor(this.next.triangles.canvasTriangles[j][i].color)
-        }))
-      );
+    const targetProgress = this.scrollProgress(animation, scroller);
+    const target = this.next || this.active;
+    if (
+      target.canvas.width !== this.active.canvas.width ||
+      target.canvas.height !== this.active.canvas.height
+    ) {
+      target.resize();
     }
+
+    const parseColor = (ColorPropsPlugin as any).parseColor as (color: string) => number[];
+    const triangles = this.active.triangles;
+    const globals = this.active.globals;
+
+    // Capture the outgoing colors before seeking, including when the pages share a timeline.
+    const outgoingColors = triangles.canvasTriangles.map((row) =>
+      row.map((triangle) => parseColor(triangle.color))
+    );
+    target.render(targetProgress);
+    this.colorPairs = triangles.canvasTriangles.map((row, j) =>
+      row.map((triangle, i) => {
+        const centroidX = (i + (triangle.isLeft ? 1 / 3 : 2 / 3)) * triangles.colWidthCanvas;
+        const centroidY = j * triangles.rowHeightCanvas;
+        const center = addPositionDistortion(
+          centroidX,
+          centroidY,
+          triangles.colWidthCanvas,
+          globals
+        );
+        const position = Math.max(0, Math.min(1, center.x / globals.pageWidth));
+        const start = (direction > 0 ? position : 1 - position) * (1 - swipeFade);
+        return {
+          from: outgoingColors[j][i],
+          to: parseColor(target.triangles.canvasTriangles[j][i].color),
+          start
+        };
+      })
+    );
   }
 
   turn(progress: number) {
-    if (!this.next) {
-      this.active.render(
-        this.startProgress + (this.targetProgress - this.startProgress) * progress
-      );
-      this.ctx.drawImage(this.active.canvas, 0, 0);
-      return;
-    }
     // The grid geometry is shared by every page, so only triangle colors change.
     const triangles = this.active.triangles;
     triangles.canvasCtx.fillStyle = pattern0Palette.colors[0];
     triangles.canvasCtx.fillRect(0, 0, this.active.canvas.width, this.active.canvas.height);
     triangles.canvasTriangles.forEach((row, j) => {
       row.forEach((triangle, i) => {
-        const { from, to } = this.colorPairs[j][i];
+        const { from, to, start } = this.colorPairs[j][i];
+        const local = Math.max(0, Math.min(1, (progress - start) / swipeFade));
+        const blend = local * local * (3 - 2 * local);
         const channels = from
           .slice(0, 3)
-          .map((value, channel) => Math.round(value + (to[channel] - value) * progress));
+          .map((value, channel) => Math.round(value + (to[channel] - value) * blend));
         triangle.color = `rgb(${channels.join(',')})`;
         triangle.drawnColor = '';
       });
@@ -193,8 +207,8 @@ export class SiteBackground {
       this.active.destroy();
       this.active = this.next;
       this.next = undefined;
-      this.colorPairs = undefined;
     }
+    this.colorPairs = undefined;
     this.animation = animation;
     this.scroller = scroller;
     this.turning = false;
