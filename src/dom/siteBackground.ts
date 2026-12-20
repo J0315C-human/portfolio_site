@@ -4,7 +4,7 @@ import EventChannel from '../editor/EventChannel';
 import Deserializer from '../editor/deserializer';
 import Patterns from '../patterns';
 import { pattern0 } from '../patterns/pattern0';
-import { pattern0Palette } from '../patterns/palettes';
+import { sitePalette } from '../patterns/palettes';
 import Triangles from './triangles';
 import { getAnimationRange } from './animationRange';
 import { addPositionDistortion } from '../utils';
@@ -50,13 +50,10 @@ class BackgroundTimeline {
     this.globals.pageWidth = surface.clientWidth;
     this.globals.pageHeight = surface.clientHeight;
     this.globals.getGlobalSizingFromWindow();
-    this.triangles.initializeProjectCanvas(pattern0Palette.colors[0]);
+    this.triangles.initializeProjectCanvas(sitePalette.colors[0]);
     this.events.dispatch({
       type: 'load_animation_file_to_timeline',
-      payload: {
-        encodedSlug: this.pattern,
-        palette: this.slug ? pattern0Palette.colors : undefined
-      }
+      payload: { encodedSlug: this.pattern }
     });
     this.lastProgress = -1;
   }
@@ -184,7 +181,7 @@ export class SiteBackground {
   turn(progress: number) {
     // The grid geometry is shared by every page, so only triangle colors change.
     const triangles = this.active.triangles;
-    triangles.canvasCtx.fillStyle = pattern0Palette.colors[0];
+    triangles.canvasCtx.fillStyle = sitePalette.colors[0];
     triangles.canvasCtx.fillRect(0, 0, this.active.canvas.width, this.active.canvas.height);
     triangles.canvasTriangles.forEach((row, j) => {
       row.forEach((triangle, i) => {

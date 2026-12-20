@@ -1,5 +1,5 @@
-const homepageColors = [
-  '#101615', 
+const baseColors = [
+  '#101615',
   '#5a4a23',
   '#24445b',
   '#3c5f78',
@@ -27,14 +27,14 @@ function createRowShades(base: string, colorIndex: number): string[] {
   }
 
   return Array.from({ length: 19 }, (_, index) => {
-    if (colorIndex === 0) return base;
+    if (colorIndex === 0) return base; // Meant as the universal BG color: black
     if (index < 6) return tint(green, 0.104 * (6 - index) / 6);
     if (index > 11) return tint(rose, 0.122 * (index - 11) / 7);
     return base;
   });
 }
 
-export const pattern0Palette = {
-  colors: homepageColors,
-  rowShades: homepageColors.map(createRowShades),
+export const sitePalette = {
+  colors: baseColors,
+  rowShades: baseColors.map(createRowShades),
 };

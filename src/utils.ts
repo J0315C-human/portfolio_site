@@ -36,19 +36,17 @@ export const gridFlippedDiag = (grid: any[][]) => {
 
 export const getPatternsFromFrames = (
   frames: FrameWithGrid[],
-  g: Globals,
-  palette?: string[]
+  g: Globals
 ): PatternData[] => {
   const patterns: PatternData[] = [];
-  const baseColor = palette ? palette[0] : constants.colors[0];
   frames.forEach((frame, n) => {
     const lastGrid = n > 0 ? frames[n - 1].grid : undefined;
     const pattern: PatternData = {
       getColor: (col, row) => {
-        if (!frame.grid[row]) { return baseColor; }
+        if (!frame.grid[row]) { return constants.colors[0]; }
         const colorIdx = frame.grid[row][col];
         if (lastGrid && lastGrid[row][col] === colorIdx) { return undefined; }
-        return palette ? palette[colorIdx] || baseColor : constants.getColorVariation(colorIdx, row, g);
+        return constants.getColorVariation(colorIdx, row, g);
       },
       fade: frame.fade,
       getOffset: getTimingFunction(frame.timingFunc),

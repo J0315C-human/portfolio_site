@@ -3,7 +3,7 @@ import Globals from '../globals';
 import Deserializer from '../editor/deserializer';
 import Patterns from '../patterns';
 import { pattern0 } from '../patterns/pattern0';
-import { pattern0Palette } from '../patterns/palettes';
+import { sitePalette } from '../patterns/palettes';
 import Triangles from './triangles';
 import { getAnimationRange } from './animationRange';
 
@@ -13,7 +13,6 @@ declare const ResizeObserver: {
 
 export async function startProjectBackground(surface: HTMLElement) {
   const animationProgress = getAnimationRange(surface, 0.12);
-  const palette = pattern0Palette.colors;
   const slug = surface.dataset.projectBackground;
   let pattern: string;
   try {
@@ -48,10 +47,10 @@ export async function startProjectBackground(surface: HTMLElement) {
       globals.pageWidth = width;
       globals.pageHeight = height;
       globals.getGlobalSizingFromWindow();
-      triangles.initializeProjectCanvas(palette[0]);
+      triangles.initializeProjectCanvas(sitePalette.colors[0]);
       events.dispatch({
         type: 'load_animation_file_to_timeline',
-        payload: { encodedSlug: pattern, palette }
+        payload: { encodedSlug: pattern }
       });
       lastProgress = -1;
       initialized = true;

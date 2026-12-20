@@ -1,7 +1,7 @@
 import Globals from './globals';
-import { pattern0Palette } from './patterns/palettes';
+import { sitePalette } from './patterns/palettes';
 
-const { colors, rowShades } = pattern0Palette;
+const { colors, rowShades } = sitePalette;
 
 const getColorVariation = (colorIdx: number, row: number, g: Globals) => {
   const shades = rowShades[colorIdx];

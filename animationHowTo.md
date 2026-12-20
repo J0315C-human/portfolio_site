@@ -44,7 +44,7 @@ Saved work belongs to the browser profile and origin. Use the same hostname and 
 | Scatter random colors | Click **rand**. Each triangle has a 70% chance of being assigned a random palette entry, which can also match its existing color. |
 | Undo | Click **undo** or press `Ctrl+Z` (`Command+Z` on macOS). Undo can step through individual brush stamps, including stamps made during a drag. Undoing a frame commit reopens its changes for editing. During playback, Undo stops the preview and returns to your drawing. |
 
-Swatch `0` uses its base color on every row. Editor and homepage playback apply row-based shades to swatches `1`–`9`. **Recolor** and `Z` match the specific swatch you chose. Click out of the toolbox’s text fields before using shortcuts. [Palette](src/constants.ts) · [Painting controls](src/editor/uiControls.ts)
+Swatch `0` uses its base color on every row. The editor, homepage, and project pages apply row-based shades to swatches `1`–`9`. **Recolor** and `Z` match the specific swatch you chose. Click out of the toolbox’s text fields before using shortcuts. [Palette](src/patterns/palettes.ts) · [Painting controls](src/editor/uiControls.ts)
 
 ### Brush shapes
 

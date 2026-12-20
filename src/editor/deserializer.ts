@@ -142,10 +142,10 @@ export default class Deserializer {
   }
 
   private loadAnimationToTimelineFromFile = (
-    payload: { encodedSlug: AnimationSlugEncoded; palette?: string[] }
+    payload: { encodedSlug: AnimationSlugEncoded }
   ): void => {
     const { nRows, nCols } = this.g;
-    const { encodedSlug, palette } = payload;
+    const { encodedSlug } = payload;
     const frames = getFramesWithGridsFromSlugs(encodedSlug, nRows, nCols);
 
     const framesRetiled = frames.map(frame => ({
@@ -154,7 +154,7 @@ export default class Deserializer {
     }));
     this.eventChannel.dispatch({
       type: 'patterns_init',
-      payload: { patterns: getPatternsFromFrames(framesRetiled, this.g, palette) },
+      payload: { patterns: getPatternsFromFrames(framesRetiled, this.g) },
     })
   }
 
