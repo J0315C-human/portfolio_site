@@ -41,7 +41,7 @@ Saved work belongs to the browser profile and origin. Use the same hostname and 
 | Replace one color across the grid | Set the old color as the alternate and the replacement as the primary. Click **recolor** or press `R`. |
 | Fill the grid | Choose the primary color and press `C`. |
 | Scatter random colors | Click **rand**. Each triangle has a 70% chance of being assigned a random palette entry, which can also match its existing color. |
-| Undo | Click **undo** or press `S`. Undo can step through individual brush stamps, including stamps made during a drag. Undoing a frame commit reopens its changes for editing. During playback, Undo stops the preview and returns to your drawing. |
+| Undo | Click **undo** or press `Ctrl+Z` (`Command+Z` on macOS). Undo can step through individual brush stamps, including stamps made during a drag. Undoing a frame commit reopens its changes for editing. During playback, Undo stops the preview and returns to your drawing. |
 
 The palette is fixed. Swatches `0`, `7`, `8`, and `9` look the same but use separate color indices. **Recolor** and `Z` match the specific swatch you chose. Playback applies row-based shades to colors `1`–`6`, so they can look slightly different from the paint view. Click out of the toolbox’s text fields before using shortcuts. [Palette](src/constants.ts) · [Painting controls](src/editor/uiControls.ts)
 
@@ -86,7 +86,7 @@ You can change wait, fade, or timing while a drawing is still uncommitted. To ad
 | **rand** | Gives changed triangles random start offsets of up to one second. |
 | **rand swipe** | Sweeps upward with random variation. |
 | **center** | Starts near the center and spreads outward. |
-| **thing** | Plays a repeating hexagon-like timing pattern with a diagonal drift. |
+| **hex thing** | Plays a repeating hexagon-like timing pattern with a diagonal drift. |
 
 The two random timing options can vary with each fresh playback. [Timing presets source](src/patterns/timingFunctions.ts)
 
@@ -111,14 +111,14 @@ The timing table is built on **load** or **add**. It can be stale after you comm
 | Save a reusable drawing | Type a **gridname** and click **save grid**. This captures the current colors, including uncommitted painting. |
 | Use a saved drawing in a frame | Enter its **gridname** and click **load grid**. The drawing becomes the target for the current frame’s color changes, using its wait, fade, and timing. Click **frame** to commit it. |
 
-Animations and grids share browser storage keys. Give them distinct names and reserve `editor` for the mode switch. The **load**, **add**, and **load grid** controls expect names that already exist. Keep track of the names you use, since the editor has no saved-item picker. [Save and load source](src/editor/index.ts) · [Animation loading source](src/editor/deserializer.ts)
+Animations and grids have separate browser storage keys (`editor:animation:<name>` and `editor:grid:<name>`), so they can share a name. Older unprefixed saves are copied into the correct namespace when successfully loaded. The **load**, **add**, and **load grid** controls expect names that already exist. Keep track of the names you use, since the editor has no saved-item picker. [Save and load source](src/editor/index.ts) · [Animation loading source](src/editor/deserializer.ts)
 
 ## Put your animation on the portfolio
 
 1. Save the finished animation in the editor and read its encoded value in the browser console. Substitute your saved animation’s name.
 
    ```js
-   localStorage.getItem('my-animation');
+   localStorage.getItem('editor:animation:my-animation');
    ```
 
 2. Use the returned string as the value of `pattern0` in [pattern0.ts](src/patterns/pattern0.ts).

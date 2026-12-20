@@ -265,6 +265,10 @@ body {
 #editor-drag-handle {
   margin: -5px 0 8px;
   padding: 5px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: #222;
   background-color: rgba(255, 255, 255, 0.25);
   border-radius: 5px;
   cursor: -webkit-grab;

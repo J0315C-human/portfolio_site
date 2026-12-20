@@ -39,7 +39,7 @@ const center = (row: number, col: number) => {
   return dist / 20;
 }
 
-const thingRows = [
+const hexThingRows = [
   [2, 17, 10, 1],
   [3, 18, 9, 0],
   [4, 19, 8, 5],
@@ -55,8 +55,8 @@ const thingRows = [
 ]
 
 // a hexagon-shape-thing transition
-const thing = (row: number, col: number) => {
-  const a = thingRows[row % 12][col % 4] * 0.08;
+const hexThing = (row: number, col: number) => {
+  const a = hexThingRows[row % 12][col % 4] * 0.08;
   const b = diag1(row, col) * 0.5;
   return a + b;
 }
@@ -90,8 +90,8 @@ export const getTimingFunction = (name: TimingFunctionName) => {
       return randomSwipeUp2;
     case 'center':
       return center;
-    case 'thing':
-      return thing;
+    case 'hex_thing':
+      return hexThing;
     default:
       return getZeroOffset;
   }
@@ -130,7 +130,7 @@ export const getTimingFunctionNameFromCode = (code: string): TimingFunctionName 
     case '!':
       return 'center';
     case '[':
-      return 'thing';
+      return 'hex_thing';
     default:
       return 'none';
   }
@@ -166,7 +166,7 @@ export const getTimingFunctionCodeSlug = (name: TimingFunctionName): string => {
       return ',?';
     case 'center':
       return ',!';
-    case 'thing':
+    case 'hex_thing':
       return ',[';
     default:
       return '';

@@ -70,7 +70,18 @@ class EventChannel {
     }
 
     document.onkeydown = (e) => {
-      this.dispatch({ type: `keydown_${e.key.toLowerCase()}` });
+      const key = e.key.toLowerCase();
+      if (key === 'z' && (e.ctrlKey || e.metaKey)) {
+        const focused = document.activeElement as HTMLElement;
+        const editingText = focused &&
+          (focused.matches('input, textarea, select') || focused.isContentEditable);
+        if (!e.shiftKey && !e.altKey && !editingText && this.eventsSubscribed.includes('keydown_undo')) {
+          e.preventDefault();
+          this.dispatch({ type: 'keydown_undo' });
+        }
+        return;
+      }
+      this.dispatch({ type: `keydown_${key}` });
     }
 
     document.onkeyup = (e) => {

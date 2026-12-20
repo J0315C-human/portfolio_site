@@ -20,7 +20,7 @@ export type TimingFunctionName = 'none'
   | 'rand_swipe'
   | 'rand_swipe_2'
   | 'center'
-  | 'thing'
+  | 'hex_thing'
   ;
 
 // the animations are created using only FrameWithGrid

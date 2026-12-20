@@ -1,7 +1,8 @@
 import { FrameWithGrid, TweenBlockWithCoords, TimingFunctionName } from './typings';
 import UIControls from './uiControls';
 import EventChannel from './EventChannel';
-import { gridCopy } from '../utils';
+import { gridCopy, retileGrid } from '../utils';
+import { decodeGrid, loadEditorItem, saveEditorItem } from './storage';
 import serializer from './serializer';
 import Globals from '../globals';
 import Elements from './elements';
@@ -105,11 +106,12 @@ class Editor {
     ec.subscribe('btnRandom', this.random);
     ec.subscribe('btnShowFrameTiming', () => this.uiControls.switchFrameTimingVisibility());
     ec.subscribe('btnSaveGrid', () => {
-      localStorage.setItem(uiState.gridName, JSON.stringify(this.triColors));
+      saveEditorItem('grid', uiState.gridName, JSON.stringify(this.triColors));
     });
     ec.subscribe('btnLoadGrid', () => {
-      const json = localStorage.getItem(this.uiControls.state.gridName);
-      const grid = JSON.parse(json);
+      const savedGrid = loadEditorItem('grid', uiState.gridName, decodeGrid);
+      if (!savedGrid) return;
+      const grid = retileGrid(savedGrid, this.g.nRows, this.g.nCols);
       this.addUndoToOldTriangleGrid();
       for (let j = 0; j < this.g.nRows; j++) {
         for (let i = 0; i < this.g.nCols; i++) {
@@ -141,7 +143,7 @@ class Editor {
   private setKeyHandlers = () => {
     const callIfInputNotFocused = (func: () => any) => () => { if (!this.uiControls.state.inputFocused) func(); }
     const ec = this.eventChannel;
-    ec.subscribe('keypress_s', callIfInputNotFocused(this.undo));
+    ec.subscribe('keydown_undo', callIfInputNotFocused(this.undo));
     ec.subscribe('keypress_f', callIfInputNotFocused(this.stashFrame));
     ec.subscribe('keypress_p', callIfInputNotFocused(this.play));
     ec.subscribe('keypress_b', callIfInputNotFocused(this.restart));

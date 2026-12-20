@@ -43,7 +43,7 @@ const getTimingSelectHTML = (idx: number, tro: FrameTimingRowObject) => {
   <option value="rand" ${val === 'rand' ? 'selected' : ''}>rand</option>
   <option value="rand_swipe" ${val === 'rand_swipe' ? 'selected' : ''}>rand swipe</option>
   <option value="center" ${val === 'center' ? 'selected' : ''}>center</option>
-  <option value="thing" ${val === 'thing' ? 'selected' : ''}>thing</option>
+  <option value="thing" ${val === 'hex_thing' ? 'selected' : ''}>hex thing</option>
   </select>`;
 }
 

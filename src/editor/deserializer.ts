@@ -5,6 +5,7 @@ import { decompressDeltasToArrayArrayFromLeft } from "./deltas";
 import Globals from "../globals";
 import EventChannel from "./EventChannel";
 import { getTimingFunctionNameFromCode } from "../patterns/timingFunctions";
+import { loadEditorItem } from './storage';
 
 const unslugFrame = (slug: AnimationSlug): CompressedFrameType => slug.includes('^') || slug.includes('<')
   ? unslugFrameWithGrid(slug)
@@ -113,20 +114,27 @@ export default class Deserializer {
     this.eventChannel.subscribe('add_animation_localstorage_to_editor', this.addAnimationToEditorFromLocalStorage);
   }
 
-  private getAnimationFromLocalStorage = (name: string): FrameWithGrid[] => {
+  private getAnimationFromLocalStorage = (name: string): FrameWithGrid[] | undefined => {
     const { nRows, nCols } = this.g;
-    const encodedSlug = window.localStorage.getItem(name)
-    const frames = getFramesWithGridsFromSlugs(encodedSlug, nRows, nCols);
-
-    const retiled = frames.map(frame => ({
-      ...frame,
-      grid: retileGrid(frame.grid, nRows, nCols),
-    }));
-    return retiled;
+    return loadEditorItem('animation', name, (encodedSlug) => {
+      // Every serialized frame includes a grid or delta marker. Saved grids are JSON arrays.
+      if (!encodedSlug.split(';').every(slug => /[&$^<]/.test(slug))) {
+        throw new Error('Invalid animation');
+      }
+      const frames = getFramesWithGridsFromSlugs(encodedSlug, nRows, nCols);
+      if (!frames.every(frame => Number.isFinite(frame.fade) && Number.isFinite(frame.wait))) {
+        throw new Error('Invalid animation timing');
+      }
+      return frames.map(frame => ({
+        ...frame,
+        grid: retileGrid(frame.grid, nRows, nCols),
+      }));
+    });
   }
 
   private loadAnimationToTimelineFromLocalStorage = (payload: { name: string }): void => {
     const frames = this.getAnimationFromLocalStorage(payload.name);
+    if (!frames) return;
     this.eventChannel.dispatch({
       type: 'patterns_init',
       payload: { patterns: getPatternsFromFrames(frames, this.g) },
@@ -151,16 +159,20 @@ export default class Deserializer {
   }
 
   private loadAnimationToEditorFromLocalStorage = (payload: { name: string }): void => {
+    const frames = this.getAnimationFromLocalStorage(payload.name);
+    if (!frames) return;
     this.eventChannel.dispatch({
       type: 'editor_load_frames',
-      payload: { frames: this.getAnimationFromLocalStorage(payload.name) },
+      payload: { frames },
     })
   }
 
   private addAnimationToEditorFromLocalStorage = (payload: { name: string }): void => {
+    const frames = this.getAnimationFromLocalStorage(payload.name);
+    if (!frames) return;
     this.eventChannel.dispatch({
       type: 'editor_add_frames',
-      payload: { frames: this.getAnimationFromLocalStorage(payload.name) },
+      payload: { frames },
     })
   }
 
