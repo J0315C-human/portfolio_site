@@ -94,7 +94,7 @@ function rotateFaces(
     const frame = (now: number) => {
       if (started === undefined) started = now;
       const elapsed = Math.min(1, (now - started) / duration);
-      const progress = 1 - Math.pow(1 - elapsed, 6);
+      const progress = 1 - Math.pow(1 - elapsed, 5);
       positionFaces(progress);
       background.turn(progress);
       if (elapsed < 1) {

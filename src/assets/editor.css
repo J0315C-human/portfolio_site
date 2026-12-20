@@ -8,7 +8,8 @@
   top: 10vh;
   left: 10vw;
   padding: 13px;
-  max-width: 283px;
+  width: 283px;
+  max-width: calc(100vw - 28px);
   background-color: #8f8f8f;
   opacity: 0.6;
   font-family: sans-serif;
@@ -20,6 +21,24 @@
 #editor-outer:hover {
   opacity: 1;
 } 
+
+#editor-drag-handle {
+  margin: -5px 0 8px;
+  padding: 5px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: #222;
+  background-color: rgba(255, 255, 255, 0.25);
+  border-radius: 5px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+#editor-drag-handle:active {
+  cursor: grabbing;
+}
 
 #editor-colors,
 #editor-options {

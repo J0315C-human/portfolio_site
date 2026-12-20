@@ -132,7 +132,7 @@ const removeOutOfBounds = (cursor: Position[]) =>
     pos.i >= 0 && pos.j >= 0 && pos.i < maxCols && pos.j < maxRows
   )
 
-export const getCursor = (name: string, j, i) => removeOutOfBounds(_getCursor(name, j, i));
+export const getCursor = (name: string, j: number, i: number) => removeOutOfBounds(_getCursor(name, j, i));
 
 export const getFillRegion = (grid: number[][], j: number, i: number): Position[] => {
   const color = grid[j][i];

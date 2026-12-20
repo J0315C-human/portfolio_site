@@ -12,14 +12,6 @@ const getColorVariation = (colorIdx: number, row: number, g: Globals) => {
   return colorMatrix[colorIdx - 1][Math.round(pos * _nVariations - 1)]
 }
 
-/* RGBA versions:
-rgba(16, 22, 21, 0.9)
-rgba(123, 98, 45, 0.9)
-rgba(41, 80, 109, 0.9)
-rgba(78, 122, 153, 0.9)
-rgba(109, 87, 135, 0.9)
-rgba(74, 53, 70, 0.9)
-*/
 const throttleScrollUpdatesMS = 80;
 const timeoutScrollUpdatesMS = 80;
 const tlMargin = 0;

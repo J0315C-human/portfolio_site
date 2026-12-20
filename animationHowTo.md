@@ -13,7 +13,7 @@ Paint the triangle grid, commit your changes as frames, and choose how each tran
 ## Open the editor
 
 1. Run `npm run serve-static` or `npm run serve-hot` from the repo and open `http://localhost:8000/editor/`.
-2. Click the page. Press `A` to show or hide the toolbox, or `T` to move it clockwise through the four corners.
+2. Drag the **Move panel** handle to reposition the toolbox. Press `A` to show or hide it, or `T` to move it clockwise through the four corners.
 
 To return to the regular portfolio, open `http://localhost:8000/`.
 

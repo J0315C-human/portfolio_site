@@ -121,6 +121,8 @@ class UIControls {
   initialize = () => {
     this.elements.setupForEditorMode(this.g);
 
+    this.addToolboxDragHandler();
+    this.keepToolboxInView();
     this.addColorPalette();
     this.addButtonEventSources();
     this.addInputEventSources();
@@ -128,6 +130,67 @@ class UIControls {
     this.setKeyHandlers();
     this.subscribeToEvents();
   }
+
+  private positionToolbox = (left: number, top: number) => {
+    const panel = this.elements.outerEditor;
+    const maxLeft = Math.max(0, window.innerWidth - panel.offsetWidth);
+    const maxTop = Math.max(0, window.innerHeight - panel.offsetHeight);
+    const x = Math.max(0, Math.min(left, maxLeft));
+    panel.style.left = `${x}px`;
+    panel.style.top = `${Math.max(0, Math.min(top, maxTop))}px`;
+
+    if (this.frameTimingVisible) {
+      const timing = this.elements.frameTiming;
+      const rightSpace = window.innerWidth - x - panel.offsetWidth;
+      const showOnLeft = rightSpace < timing.offsetWidth && x > rightSpace;
+      timing.style.left = showOnLeft ? 'auto' : '102%';
+      timing.style.right = showOnLeft ? '102%' : 'auto';
+    }
+  };
+
+  private keepToolboxInView = () => {
+    if (!this.toolboxVisible) return;
+    const bounds = this.elements.outerEditor.getBoundingClientRect();
+    this.positionToolbox(bounds.left, bounds.top);
+  };
+
+  private addToolboxDragHandler = () => {
+    const panel = this.elements.outerEditor;
+    const handle = document.getElementById('editor-drag-handle');
+    let drag: { pointerId: number; offsetX: number; offsetY: number };
+
+    handle.addEventListener('pointerdown', (event: PointerEvent) => {
+      if (event.button !== 0 || drag) return;
+      event.preventDefault();
+      const bounds = panel.getBoundingClientRect();
+      drag = {
+        pointerId: event.pointerId,
+        offsetX: event.clientX - bounds.left,
+        offsetY: event.clientY - bounds.top,
+      };
+      handle.setPointerCapture(event.pointerId);
+    });
+
+    handle.addEventListener('pointermove', (event: PointerEvent) => {
+      if (!drag || event.pointerId !== drag.pointerId) return;
+      this.positionToolbox(event.clientX - drag.offsetX, event.clientY - drag.offsetY);
+    });
+
+    const endDrag = (event: PointerEvent) => {
+      if (!drag || event.pointerId !== drag.pointerId) return;
+      drag = undefined;
+      const bounds = panel.getBoundingClientRect();
+      const right = bounds.left + bounds.width / 2 > window.innerWidth / 2;
+      const bottom = bounds.top + bounds.height / 2 > window.innerHeight / 2;
+      this.toolboxLocation = bottom
+        ? (right ? 'bottomRight' : 'bottomLeft')
+        : (right ? 'right' : 'left');
+    };
+    handle.addEventListener('pointerup', endDrag);
+    handle.addEventListener('pointercancel', endDrag);
+    handle.addEventListener('lostpointercapture', endDrag);
+    window.addEventListener('resize', this.keepToolboxInView);
+  };
 
   addColorPalette = () => {
     const { colorButtons } = this.elements;
@@ -298,6 +361,7 @@ class UIControls {
       this.elements.outerEditor.style.left = '10vw';
       this.toolboxLocation = 'left';
     }
+    this.keepToolboxInView();
   }
 
   switchToolboxVisibility = () => {
@@ -308,6 +372,7 @@ class UIControls {
     } else {
       this.elements.outerEditor.style.display = 'block';
       this.toolboxVisible = true;
+      this.keepToolboxInView();
     }
   }
 
@@ -318,6 +383,7 @@ class UIControls {
     } else {
       this.elements.frameTiming.style.display = 'block';
       this.frameTimingVisible = true;
+      this.keepToolboxInView();
     }
   }
 
