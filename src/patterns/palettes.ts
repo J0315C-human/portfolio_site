@@ -1,14 +1,14 @@
 const baseColors = [
-  '#101615',
-  '#5a4a23',
-  '#24445b',
-  '#3c5f78',
-  '#544566',
-  '#3e2f3c',
-  '#142735',
-  '#2b270d',
-  '#173c36',
-  '#081e1a',
+  '#171D1E',
+  '#41361a',
+  '#1a3141',
+  '#2b4557',
+  '#3c324a',
+  '#2d222b',
+  '#11212d',
+  '#2c2511',
+  '#14332e',
+  '#0f2824',
 ];
 
 // Median tint strengths fitted to the original six gradients.
@@ -28,8 +28,8 @@ function createRowShades(base: string, colorIndex: number): string[] {
 
   return Array.from({ length: 19 }, (_, index) => {
     if (colorIndex === 0) return base; // Meant as the universal BG color: black
-    if (index < 6) return tint(green, 0.104 * (6 - index) / 6);
-    if (index > 11) return tint(rose, 0.122 * (index - 11) / 7);
+    if (index < 6) return tint(green, 0.04 * (6 - index) / 6);
+    if (index > 11) return tint(rose, 0.08 * (index - 11) / 7);
     return base;
   });
 }

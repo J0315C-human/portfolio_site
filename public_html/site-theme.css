@@ -11,7 +11,7 @@ h2 {
 }
 
 :root {
-  --paper: #121614;
+  --paper: #171D1E;
   --ink: #efeee8;
   --muted: #dbded2;
   --line: #838477;
@@ -51,7 +51,7 @@ h2 {
   inset: 0 calc(-1 * var(--paper-gutter));
   z-index: -1;
   background-color: var(--paper);
-  opacity: 0.85;
+  opacity: 0.8;
   pointer-events: none;
 }
 
