@@ -6,6 +6,22 @@ export function saveEditorItem(type: SavedItemType, name: string, value: string)
   window.localStorage.setItem(storageKey(type, name), value);
 }
 
+// Keep the snapshot in memory until the editor discards the rescue action.
+export function saveWithRescue(type: SavedItemType, name: string, value: string) {
+  const key = storageKey(type, name);
+  const previous = window.localStorage.getItem(key);
+  saveEditorItem(type, name, value);
+
+  return () => {
+    if (window.localStorage.getItem(key) !== value) {
+      window.alert('This save changed elsewhere. The newer version has been kept.');
+      return;
+    }
+    if (previous === null) window.localStorage.removeItem(key);
+    else window.localStorage.setItem(key, previous);
+  };
+}
+
 export function loadEditorItem<T>(
   type: SavedItemType,
   name: string,

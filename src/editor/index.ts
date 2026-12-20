@@ -2,14 +2,15 @@ import { FrameWithGrid, TweenBlockWithCoords, TimingFunctionName } from './typin
 import UIControls from './uiControls';
 import EventChannel from './EventChannel';
 import { gridCopy, retileGrid } from '../utils';
-import { decodeGrid, loadEditorItem, saveEditorItem } from './storage';
+import { decodeGrid, loadEditorItem, saveWithRescue } from './storage';
 import serializer from './serializer';
 import Globals from '../globals';
 import Elements from './elements';
 import TweenBlocks from './tweenBlocks';
 import UndoQueue from './undoQueue';
 import { getTimingFunction } from '../patterns/timingFunctions';
-import { getCursor, getFillRegion } from '../patterns/cursorTypes';
+import Selection from './selection';
+import { ColoredPosition, getCursor, getFillRegion } from '../patterns/cursorTypes';
 import constants from '../constants';
 /* What this class does:
 -Keeps track of past frames from animation
@@ -49,7 +50,11 @@ class Editor {
   eventChannel: EventChannel;
   g: Globals;
   isPlaying: boolean;
+  private selection: Selection;
+  private rescueAnimation: () => void;
+  private rescueGrid: () => void;
   constructor(eventChannel: EventChannel, elements: Elements, globals: Globals) {
+    this.selection = new Selection(elements.rootSvgGroup, globals);
     this.uiControls = new UIControls(eventChannel, elements, globals);
     this.undoQueue = new UndoQueue();
     this.eventChannel = eventChannel;
@@ -105,12 +110,12 @@ class Editor {
     ec.subscribe('btnRecolor', this.recolor);
     ec.subscribe('btnRandom', this.random);
     ec.subscribe('btnShowFrameTiming', () => this.uiControls.switchFrameTimingVisibility());
-    ec.subscribe('btnSaveGrid', () => {
-      saveEditorItem('grid', uiState.gridName, JSON.stringify(this.triColors));
-    });
+    ec.subscribe('btnCycle', this.cycleColors);
+    ec.subscribe('btnSaveGrid', this.saveGrid);
     ec.subscribe('btnLoadGrid', () => {
       const savedGrid = loadEditorItem('grid', uiState.gridName, decodeGrid);
       if (!savedGrid) return;
+      this.clearRescues();
       const grid = retileGrid(savedGrid, this.g.nRows, this.g.nCols);
       this.addUndoToOldTriangleGrid();
       for (let j = 0; j < this.g.nRows; j++) {
@@ -132,6 +137,10 @@ class Editor {
     const ec = this.eventChannel;
     const uiState = this.uiControls.state;
 
+    this.elements.inputAnimationName.addEventListener('input', this.clearAnimationRescue);
+    this.elements.inputGridName.addEventListener('input', this.clearGridRescue);
+    ec.subscribe('inputAnimationName', this.clearAnimationRescue);
+    ec.subscribe('inputGridName', this.clearGridRescue);
     ec.subscribe('inputWait', this.updateCurrentFrameTiming);
     ec.subscribe('inputFade', this.updateCurrentFrameTiming);
     ec.subscribe('inputTiming', this.updateCurrentFrameTiming);
@@ -143,13 +152,23 @@ class Editor {
   private setKeyHandlers = () => {
     const callIfInputNotFocused = (func: () => any) => () => { if (!this.uiControls.state.inputFocused) func(); }
     const ec = this.eventChannel;
+    ec.subscribe('selection_shortcut', (event: KeyboardEvent) => {
+      if (this.isPlaying) return;
+      const copy = event.key.toLowerCase() === 'c';
+      if (copy ? !this.selection.hasSelection : !this.selection.canPaste) return;
+      event.preventDefault();
+      if (copy) this.selection.copy(this.triColors);
+      else this.paintCells(this.selection.paste());
+    });
     ec.subscribe('keydown_undo', callIfInputNotFocused(this.undo));
     ec.subscribe('keypress_f', callIfInputNotFocused(this.stashFrame));
     ec.subscribe('keypress_p', callIfInputNotFocused(this.play));
     ec.subscribe('keypress_b', callIfInputNotFocused(this.restart));
     ec.subscribe('keypress_c', callIfInputNotFocused(this.clear));
     ec.subscribe('keypress_l', callIfInputNotFocused(this.load));
-    ec.subscribe('keypress_k', callIfInputNotFocused(this.save));
+    ec.subscribe('keypress_k', callIfInputNotFocused(() => {
+      if (!this.rescueAnimation) this.save();
+    }));
     ec.subscribe('keypress_r', callIfInputNotFocused(this.recolor));
   }
 
@@ -163,6 +182,7 @@ class Editor {
   private recreateSvgTriangles = () => {
     this.eventChannel.dispatch({ type: 'triangles_init' })
     this.setTriangleHandlers();
+    this.selection.draw();
   }
 
   private getLastFrame = () => this.frames[this.frames.length - 1];
@@ -179,6 +199,7 @@ class Editor {
   }
 
   private handleTimingValChanged = (payload: { idx: number, siblingIndexes: number[], name: string, val: string }) => {
+    this.clearRescues();
     let key = "";
     let value: string | number = "";
     switch (payload.name) {
@@ -256,27 +277,39 @@ class Editor {
   }
 
   private setTriangleColorClickHandler = (j: number, i: number, checkMouseDown: boolean) => (el: SVGElement) => (e: PointerEvent) => {
+    if (this.selection.handlePointer(e, j, i, checkMouseDown)) return;
     if (checkMouseDown && e.buttons === 0) return;
-    const { curAltColorIdx, curColorIdx, shiftDown, cursorMode, zDown } = this.uiControls.state;
+    const { curAltColorIdx, curColorIdx, shiftDown, cursorMode } = this.uiControls.state;
     const colorIdx = shiftDown ? curAltColorIdx : curColorIdx;
     if (cursorMode === 'fill' && checkMouseDown) return;
     const cursor = cursorMode === 'fill'
       ? getFillRegion(this.triColors, j, i)
       : getCursor(cursorMode, j, i);
-    const changes = cursor.map(pos => ({ j: pos.j, i: pos.i, color: this.triColors[pos.j][pos.i] }))
-      .filter(chg => !((chg.color === colorIdx) || (zDown && (chg.color === curAltColorIdx))));
-    if (cursor.length === 0 || changes.length === 0) return;
-    const appliedChanges = changes.filter(chg => {
-      this.setTriangleColor(chg.j, chg.i, colorIdx);
-      return this.triColors[chg.j][chg.i] === colorIdx;
-    });
-    if (appliedChanges.length === 0) return;
-    this.undoQueue.add(() => {
-      appliedChanges.forEach(chg => {
-        this.setTriangleColor(chg.j, chg.i, chg.color);
-      })
-    })
+    this.paintCells(cursor.map(pos => ({ ...pos, color: colorIdx })));
   }
+
+  private paintCells = (cells: ColoredPosition[]) => {
+    const { zDown, curAltColorIdx } = this.uiControls.state;
+    const previous: ColoredPosition[] = [];
+    cells.forEach(({ j, i, color }) => {
+      const old = this.triColors[j][i];
+      if (old === color || (zDown && old === curAltColorIdx)) return;
+      this.setTriangleColor(j, i, color);
+      if (this.triColors[j][i] === color) previous.push({ j, i, color: old });
+    });
+    if (previous.length) {
+      this.undoQueue.add(() => {
+        previous.forEach(({ j, i, color }) => this.setTriangleColor(j, i, color));
+      });
+    }
+  };
+
+  private cycleColors = () => {
+    this.addUndoToOldTriangleGrid();
+    this.triColors.forEach((row, j) => {
+      row.forEach((color, i) => this.setTriangleColor(j, i, (color + 1) % constants.colors.length));
+    });
+  };
 
   private setTriangleColor = (j: number, i: number, colorIdx: number) => {
     const getOffset = getTimingFunction(this.uiControls.state.timingFunction);
@@ -301,6 +334,7 @@ class Editor {
     }
 
     this.eventChannel.dispatch({ type: 'triangle_fill', payload: { j, i, color: constants.colors[colorIdx] } })
+    this.clearRescues();
     this.triColors[j][i] = colorIdx;
   }
 
@@ -330,11 +364,13 @@ class Editor {
       .map(tb => ({ i: tb.i, j: tb.j, start: tb.tweenBlock.start, end: tb.tweenBlock.end }))
     this.tweenBlocks.stashTweenBlocks();
     this.undoQueue.add(this.undoStashFrame(stashedTweenBlocks));
+    this.framesChanged();
   }
 
   private undoStashFrame = (stashedTweenBlocks: TweenBlockWithCoords[]) => () => {
     const getOffset = getTimingFunction(this.uiControls.state.timingFunction);
     const popped = this.frames.pop();
+    this.framesChanged();
     const poppedDuration = popped.wait + popped.fade;
     this.setElapsed(this.elapsed - poppedDuration);
     const last = this.frames[this.frames.length - 1];
@@ -466,7 +502,51 @@ class Editor {
     })
   }
 
-  private save = () => serializer.saveToLocalStorage(this.frames, this.uiControls.state.animationName);
+  private clearAnimationRescue = () => {
+    if (!this.rescueAnimation) return;
+    this.rescueAnimation = undefined;
+    this.elements.btnSave.textContent = 'save';
+  };
+
+  private clearGridRescue = () => {
+    if (!this.rescueGrid) return;
+    this.rescueGrid = undefined;
+    this.elements.btnSaveGrid.textContent = 'save grid';
+  };
+
+  private clearRescues = () => {
+    this.clearAnimationRescue();
+    this.clearGridRescue();
+  };
+
+  private framesChanged = () => {
+    this.clearRescues();
+    this.uiControls.createFrameTimingTable(this.frames);
+    const empty = this.frames.length <= 1;
+    this.elements.btnSave.setAttribute('aria-disabled', String(empty));
+    this.elements.btnSave.title = empty ? 'Commit a frame before saving' : '';
+  };
+
+  private save = () => {
+    if (this.frames.length <= 1) return;
+    if (this.rescueAnimation) {
+      this.rescueAnimation();
+      this.clearAnimationRescue();
+      return;
+    }
+    this.rescueAnimation = serializer.saveToLocalStorage(this.frames, this.uiControls.state.animationName);
+    this.elements.btnSave.textContent = 'unsave';
+  };
+
+  private saveGrid = () => {
+    if (this.rescueGrid) {
+      this.rescueGrid();
+      this.clearGridRescue();
+      return;
+    }
+    this.rescueGrid = saveWithRescue('grid', this.uiControls.state.gridName, JSON.stringify(this.triColors));
+    this.elements.btnSaveGrid.textContent = 'unsave grid';
+  };
 
   private load = () => {
     this.eventChannel.dispatch({
@@ -477,7 +557,7 @@ class Editor {
 
   private loadFrames = (replace: boolean) => (payload: { frames: FrameWithGrid[] }) => {
     const oldTriColors = gridCopy(this.triColors);
-    const oldFramesLength = this.frames.length;
+    const oldFrames = this.frames;
     this.triColors = gridCopy(payload.frames[payload.frames.length - 1].grid);
     this.frames = replace
       ? payload.frames
@@ -488,12 +568,14 @@ class Editor {
     // undo: remove all the frames and reset to that point
     this.undoQueue.add(() => {
       this.triColors = oldTriColors;
-      this.frames = this.frames.slice(0, oldFramesLength);
+      this.frames = oldFrames;
+      this.framesChanged();
       const finalPosition = this.tweenBlocks.loadFromFrames(this.frames);
       this.setElapsed(finalPosition);
       this.redrawCurrentFrame();
     })
-    this.uiControls.createFrameTimingTable(payload.frames);
+    this.selection.clear();
+    this.framesChanged();
   }
 
 }

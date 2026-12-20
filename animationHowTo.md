@@ -40,10 +40,11 @@ Saved work belongs to the browser profile and origin. Use the same hostname and 
 | Protect the alternate color | Hold `Z` while painting to skip triangles that already have the alternate color. |
 | Replace one color across the grid | Set the old color as the alternate and the replacement as the primary. Click **recolor** or press `R`. |
 | Fill the grid | Choose the primary color and press `C`. |
+| Cycle colors | Click **cycle** to advance every triangle one palette slot. Slot 9 wraps to 0. Undo reverses the whole cycle. |
 | Scatter random colors | Click **rand**. Each triangle has a 70% chance of being assigned a random palette entry, which can also match its existing color. |
 | Undo | Click **undo** or press `Ctrl+Z` (`Command+Z` on macOS). Undo can step through individual brush stamps, including stamps made during a drag. Undoing a frame commit reopens its changes for editing. During playback, Undo stops the preview and returns to your drawing. |
 
-The palette is fixed. Swatches `0`, `7`, `8`, and `9` look the same but use separate color indices. **Recolor** and `Z` match the specific swatch you chose. Playback applies row-based shades to colors `1`–`6`, so they can look slightly different from the paint view. Click out of the toolbox’s text fields before using shortcuts. [Palette](src/constants.ts) · [Painting controls](src/editor/uiControls.ts)
+Swatch `0` uses its base color on every row. Editor and homepage playback apply row-based shades to swatches `1`–`9`. **Recolor** and `Z` match the specific swatch you chose. Click out of the toolbox’s text fields before using shortcuts. [Palette](src/constants.ts) · [Painting controls](src/editor/uiControls.ts)
 
 ### Brush shapes
 
@@ -60,6 +61,14 @@ Choose a **cursormode** from the dropdown, press `Q` to cycle forward, or press 
 | **left**, **right** | One triangle of the matching orientation. |
 | **left 2**, **right 2** | Up to five triangles of the matching orientation. Start the stamp on a triangle facing that way. |
 | **fill** | Click to fill a connected region. One **undo** reverses the whole fill. |
+
+### Select and copy triangles
+
+Hold `Ctrl` or `Command` with any brush. Click to toggle a triangle. Start a drag on an unselected triangle to add the whole stroke, or on a selected triangle to deselect the whole stroke. Release the mouse to finish. The dotted outline stays visible as you paint or switch brushes.
+
+Use `Ctrl+C` to copy the selected colors and `Ctrl+V` to paste at the hovered triangle with any brush. On macOS you can also use `Command+C` and `Command+V`. The editor keeps the copied shape even after you deselect its triangles.
+
+The first selected triangle anchors the copied shape. Pasting onto an opposite-facing triangle mirrors the shape horizontally. Triangles outside the grid are clipped. Undo reverses one paste.
 
 ## Control the transition
 
@@ -99,7 +108,7 @@ The two random timing options can vary with each fresh playback. [Timing presets
 
 **Use tgroups** starts checked. When adjacent frames have identical timing at load time, editing the first row of the group applies the edited value to the following rows in that group. Uncheck it to edit a row individually.
 
-The timing table is built on **load** or **add**. It can be stale after you commit more frames, and after **add** its rows can point at the wrong frames. To edit a combined sequence, save it under a new name and load the full sequence before using the table. Timing edits bypass Undo, so save under a separate name before making changes you may want to reverse. [Timing panel source](src/editor/uiControls.ts) · [Frame editing source](src/editor/index.ts)
+With **use tgroups** checked, dots beside the rows cycle through blue, red and yellow. Each group shares a color. The table refreshes when you commit, undo a commit, load or append frames. Timing edits bypass Undo, so save under a separate name before making changes you may want to reverse. [Timing panel source](src/editor/uiControls.ts) · [Frame editing source](src/editor/index.ts)
 
 ## Save, reuse, and combine work
 
@@ -110,6 +119,8 @@ The timing table is built on **load** or **add**. It can be stale after you comm
 | Append another animation | Commit any unfinished painting, type the saved clip’s **name**, and click **add**. It appends the clip after your current sequence, skipping the clip’s first frame. Use a new name to save the combined version. |
 | Save a reusable drawing | Type a **gridname** and click **save grid**. This captures the current colors, including uncommitted painting. |
 | Use a saved drawing in a frame | Enter its **gridname** and click **load grid**. The drawing becomes the target for the current frame’s color changes, using its wait, fade, and timing. Click **frame** to commit it. |
+
+Commit at least one frame after the starting frame to enable animation saving. After saving, click **unsave** or **unsave grid** to restore the previous saved version. For a new name, this removes the new save. Your working drawing stays in the editor. Editing the drawing or frames, loading work, changing the relevant name or reloading the page ends recovery. The `K` shortcut only saves.
 
 Animations and grids have separate browser storage keys (`editor:animation:<name>` and `editor:grid:<name>`), so they can share a name. Older unprefixed saves are copied into the correct namespace when successfully loaded. The **load**, **add**, and **load grid** controls expect names that already exist. Keep track of the names you use, since the editor has no saved-item picker. [Save and load source](src/editor/index.ts) · [Animation loading source](src/editor/deserializer.ts)
 

@@ -29,6 +29,7 @@ export default class Elements {
   btnSaveGrid: HTMLButtonElement;
   btnRecolor: HTMLButtonElement;
   btnRandom: HTMLButtonElement;
+  btnCycle: HTMLButtonElement;
   divCurrentTime: HTMLDivElement;
   colorButtons: HTMLButtonElement[];
   useTGroups: HTMLInputElement;
@@ -59,6 +60,7 @@ export default class Elements {
     this.btnLoad = document.getElementById('editor-option-load') as HTMLButtonElement;
     this.btnAddAnimation = document.getElementById('editor-option-add-animation') as HTMLButtonElement;
     this.btnRecolor = document.getElementById('editor-option-recolor') as HTMLButtonElement;
+    this.btnCycle = document.getElementById('editor-option-cycle') as HTMLButtonElement;
     this.btnRandom = document.getElementById('editor-option-random') as HTMLButtonElement;
     this.btnSaveGrid = document.getElementById('editor-option-save-grid') as HTMLButtonElement;
     this.btnLoadGrid = document.getElementById('editor-option-load-grid') as HTMLButtonElement;

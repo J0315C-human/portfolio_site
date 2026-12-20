@@ -135,7 +135,7 @@
 } 
 
 .editor-frame-timing-row {
-  width: 305px;
+  width: 320px;
   font-size: 13px;
   display: flex;
   flex-flow: row nowrap;
@@ -153,6 +153,30 @@
 .editor-frame-timing-itemlabel {
   padding-left: 5px; 
 } 
+
+#editor-selection {
+  pointer-events: none;
+  fill: none;
+  stroke: white;
+  stroke-width: 2.5;
+  stroke-dasharray: 1 5;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 1px black);
+}
+
+.timing-dot {
+  display: none;
+  align-self: center;
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin-left: 4px;
+}
+
+.show-tgroups .timing-dot {
+  display: block;
+}
 
 #editor-frame-timing-minimap {
   width: 100%;
@@ -174,4 +198,8 @@
 
 code {
   background-color: rgba(0, 0, 0, 0.8);
+}
+#editor-option-save[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
 }

@@ -127,6 +127,7 @@ class UIControls {
     this.addButtonEventSources();
     this.addInputEventSources();
     this.addFieldHandlers();
+    this.toggleUseTGroups();
     this.setKeyHandlers();
     this.subscribeToEvents();
   }
@@ -215,6 +216,7 @@ class UIControls {
     ec.addButtonEventSource('btnLoad', el.btnLoad);
     ec.addButtonEventSource('btnRecolor', el.btnRecolor);
     ec.addButtonEventSource('btnRandom', el.btnRandom);
+    ec.addButtonEventSource('btnCycle', el.btnCycle);
     ec.addButtonEventSource('btnSaveGrid', el.btnSaveGrid);
     ec.addButtonEventSource('btnLoadGrid', el.btnLoadGrid);
     ec.addButtonEventSource('btnShowFrameTiming', el.btnShowFrameTiming);
@@ -305,7 +307,8 @@ class UIControls {
   }
 
   toggleUseTGroups = () => {
-    this.state.useTGroups = !this.state.useTGroups;
+    this.state.useTGroups = this.elements.useTGroups.checked;
+    this.elements.frameTiming.classList.toggle('show-tgroups', this.state.useTGroups);
   }
 
   setKeyHandlers = () => {
@@ -388,7 +391,7 @@ class UIControls {
   }
 
 
-  getSingleFrameTimingRow = (tro: FrameTimingRowObject, idx: number) => {
+  getSingleFrameTimingRow = (tro: FrameTimingRowObject, idx: number, group: number) => {
     return `<div class="editor-frame-timing-row" id="frame-timing-row-${idx}">
       <input class="editor-frame-timing-item" type="text" value="${tro.wait}" 
         id="wait-${idx}"
@@ -399,6 +402,8 @@ class UIControls {
         onchange="if (window.setFrameTimingVal) 
         window.setFrameTimingVal(${idx}, [${tro.timingTypeSiblingIndexes}], 'fade', this.value);"/>
       ${getTimingSelectHTML(idx, tro)}
+      <span class="timing-dot" style="background: ${['blue', 'red', 'yellow'][group % 3]}"
+        title="Timing group ${group + 1}"></span>
     </div>`;
   }
 
@@ -440,11 +445,15 @@ class UIControls {
     const minimap = document.getElementById('editor-frame-timing-minimap');
     const frameTimingObjects = this.getFrameTimingRowObjects(frames);
     if (inner) {
+      let group = -1;
       inner.innerHTML = `<div class="editor-frame-timing-row">
       <div class="editor-frame-timing-itemlabel">wait</div>
       <div class="editor-frame-timing-itemlabel">fade</div>
       <div class="editor-frame-timing-itemlabel">timingfunc</div>
-    </div>` + frameTimingObjects.map(this.getSingleFrameTimingRow).join('');
+    </div>` + frameTimingObjects.map((row, idx) => {
+        if (row.isFirstOfTimingType) group++;
+        return this.getSingleFrameTimingRow(row, idx, group);
+      }).join('');
     }
     if (minimap) {
       const percentEach = ((1 / frames.length) * 100).toFixed(4);

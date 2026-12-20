@@ -66,11 +66,18 @@ class EventChannel {
 
   private addKeyEventSources = () => {
     document.onkeypress = (e) => {
+      if (e.ctrlKey || e.metaKey) return;
       this.dispatch({ type: `keypress_${e.key.toLowerCase()}` });
     }
 
     document.onkeydown = (e) => {
       const key = e.key.toLowerCase();
+      if ((key === 'c' || key === 'v') && (e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey) {
+        const focused = document.activeElement as HTMLElement;
+        if (focused && (focused.matches('input, textarea') || focused.isContentEditable)) return;
+        this.dispatch({ type: 'selection_shortcut', payload: e });
+        return;
+      }
       if (key === 'z' && (e.ctrlKey || e.metaKey)) {
         const focused = document.activeElement as HTMLElement;
         const editingText = focused &&

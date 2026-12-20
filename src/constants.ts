@@ -1,15 +1,15 @@
 import Globals from './globals';
 import { pattern0Palette } from './patterns/palettes';
 
-const { colors, rowShades: colorMatrix } = pattern0Palette;
-const _nVariations = 19;
+const { colors, rowShades } = pattern0Palette;
 
 const getColorVariation = (colorIdx: number, row: number, g: Globals) => {
-  if (colorIdx === 0 || colorIdx > 6) {
+  const shades = rowShades[colorIdx];
+  if (!shades) {
     return colors[0];
   }
   const pos = (g.nRows - row) / g.nRows;
-  return colorMatrix[colorIdx - 1][Math.round(pos * _nVariations - 1)]
+  return shades[Math.max(0, Math.round(pos * shades.length - 1))];
 }
 
 const throttleScrollUpdatesMS = 80;

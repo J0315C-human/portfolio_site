@@ -1,146 +1,40 @@
 const homepageColors = [
-  '#101615',
-  '#7b622d',
-  '#29506d',
-  '#4e7a99',
-  '#6d5787',
-  '#4a3546',
+  '#101615', 
+  '#5a4a23',
+  '#24445b',
+  '#3c5f78',
+  '#544566',
+  '#3e2f3c',
   '#142735',
-  '#101615',
-  '#101615',
-  '#101615',
+  '#2b270d',
+  '#173c36',
+  '#081e1a',
 ];
 
-const color1 = [
-  '#6c7528',
-  '#6f7228',
-  '#716f29',
-  '#746b2a',
-  '#76682b',
-  '#79652c',
-  '#7b622d',
-  '#7b622d',
-  '#7b622d',
-  '#7b622d',
-  '#7b622d',
-  '#7b622d',
-  '#7e602e',
-  '#815e30',
-  '#845b31',
-  '#875932',
-  '#8a5734',
-  '#8d5535',
-  '#905336',
-];
-const color2 = [
-  '#246560',
-  '#256262',
-  '#265e64',
-  '#275a66',
-  '#275769',
-  '#28546b',
-  '#29506d',
-  '#29506d',
-  '#29506d',
-  '#29506d',
-  '#29506d',
-  '#29506d',
-  '#2e4e6d',
-  '#334c6d',
-  '#374b6d',
-  '#3c496c',
-  '#41476c',
-  '#46456c',
-  '#4b436c',
-];
-const color3 = [
-  '#458a87',
-  '#46878a',
-  '#48858d',
-  '#498290',
-  '#4b7f93',
-  '#4c7d96',
-  '#4e7a99',
-  '#4e7a99',
-  '#4e7a99',
-  '#4e7a99',
-  '#4e7a99',
-  '#4e7a99',
-  '#527898',
-  '#557597',
-  '#597396',
-  '#5c7095',
-  '#606e94',
-  '#636b93',
-  '#676992',
-];
+// Median tint strengths fitted to the original six gradients.
+const green = [0, 255, 0];
+const rose = [255, 0, 102];
 
-const color4 = [
-  '#7e5977',
-  '#7c587a',
-  '#79587c',
-  '#76587f',
-  '#735882',
-  '#705784',
-  '#6d5787',
-  '#6a5888',
-  '#675889',
-  '#675889',
-  '#64598a',
-  '#64598a',
-  '#615a8b',
-  '#615a8b',
-  '#5e5b8c',
-  '#5c5c8c',
-  '#595c8d',
-  '#565d8e',
-  '#535e8f',
-];
-const color5 = [
-  '#624243',
-  '#604144',
-  '#5d4044',
-  '#5a3e44',
-  '#583c44',
-  '#553b45',
-  '#523a45',
-  '#4f3845',
-  '#4d3646',
-  '#4d3646',
-  '#4d3646',
-  '#4a3546',
-  '#4d3242',
-  '#4d3242',
-  '#4f303f',
-  '#4f303f',
-  '#522d3c',
-  '#552a38',
-  '#582834',
-];
+function createRowShades(base: string, colorIndex: number): string[] {
+  const rgb = [1, 3, 5].map(offset => parseInt(base.slice(offset, offset + 2), 16));
 
-const color6 = [
-  '#123a30',
-  '#123731',
-  '#133432',
-  '#133133',
-  '#132e33',
-  '#142a34',
-  '#142735',
-  '#142735',
-  '#142735',
-  '#142735',
-  '#142735',
-  '#142735',
-  '#182636',
-  '#1b2636',
-  '#1e2537',
-  '#222538',
-  '#262439',
-  '#292339',
-  '#2c233a',
-];
+  function tint(target: number[], amount: number) {
+    const channels = rgb.map((value, index) => {
+      const mixed = Math.round(value + (target[index] - value) * amount);
+      return (mixed < 16 ? '0' : '') + mixed.toString(16);
+    });
+    return '#' + channels.join('');
+  }
+
+  return Array.from({ length: 19 }, (_, index) => {
+    if (colorIndex === 0) return base;
+    if (index < 6) return tint(green, 0.104 * (6 - index) / 6);
+    if (index > 11) return tint(rose, 0.122 * (index - 11) / 7);
+    return base;
+  });
+}
 
 export const pattern0Palette = {
   colors: homepageColors,
-  rowShades: [color1, color2, color3, color4, color5, color6],
+  rowShades: homepageColors.map(createRowShades),
 };

@@ -3,7 +3,7 @@ import { addEncodings } from "./encodings";
 import { compressArrayArrayToDeltasFromLeft } from "./deltas";
 import { gridFlippedDiag } from "../utils";
 import { getTimingFunctionCodeSlug } from "../patterns/timingFunctions";
-import { saveEditorItem } from './storage';
+import { saveWithRescue } from './storage';
 
 const convertFrameGridsToDeltas = (frames: FrameWithGrid[]): FrameWithDeltas[] => {
   // get starting colors
@@ -150,7 +150,7 @@ const serializeFrames = (frames: FrameWithGrid[]) => {
   return best;
 }
 
-const saveToLocalStorage = (frames: FrameWithGrid[], animationName) => saveEditorItem('animation', animationName, serializeFrames(frames));
+const saveToLocalStorage = (frames: FrameWithGrid[], animationName) => saveWithRescue('animation', animationName, serializeFrames(frames));
 const serializer = {
   saveToLocalStorage,
 }

@@ -4,6 +4,10 @@ export interface Position {
   j: number, i: number;
 }
 
+export interface ColoredPosition extends Position {
+  color: number;
+}
+
 const { maxRows, maxCols } = constants;
 
 export const addVector = (j: number, i: number) => (cursor: Position[]) =>
@@ -127,12 +131,23 @@ const _getCursor = (name: string, j: number, i: number): Position[] => {
   }
 }
 
-const removeOutOfBounds = (cursor: Position[]) =>
+const removeOutOfBounds = <T extends Position>(cursor: T[]) =>
   cursor.filter(pos =>
     pos.i >= 0 && pos.j >= 0 && pos.i < maxCols && pos.j < maxRows
   )
 
-export const getCursor = (name: string, j: number, i: number) => removeOutOfBounds(_getCursor(name, j, i));
+export function getCursor(name: 'select', j: number, i: number, shape: ColoredPosition[], sign: number): ColoredPosition[];
+export function getCursor(name: string, j: number, i: number): Position[];
+export function getCursor(name: string, j: number, i: number, shape?: ColoredPosition[], sign = 1): Position[] {
+  if (name === 'select' && shape) {
+    return removeOutOfBounds(shape.map(cell => ({
+      j: j + cell.j,
+      i: i + sign * cell.i,
+      color: cell.color,
+    })));
+  }
+  return removeOutOfBounds(_getCursor(name, j, i));
+}
 
 export const getFillRegion = (grid: number[][], j: number, i: number): Position[] => {
   const color = grid[j][i];
