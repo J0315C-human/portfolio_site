@@ -11,7 +11,7 @@
 - `npm ci` — install from the lockfile.
 - `npm start` — open the hot-reloading webpack preview on port 3000.
 - `npm run build` — compile production animation assets into ignored `dist/`.
-- `npm run build:site` — rebuild and refresh tracked `bundle.js`, `bundle.js.map`, and `bgAnimation.css` in `public_html/` after animation changes.
+- `npm run build:site` — generate the ignored bundle, source maps, animation chunks, and CSS in `public_html/` before static preview or deployment.
 - `npm run serve-static` — preview the portfolio on port 8000 with Python 3.
 
 ## Style

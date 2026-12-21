@@ -11,8 +11,9 @@ palette in `public_html/site-theme.css`. Keep the homepage links pointed at
 these feature pages. Add feature-only images under `projects/media/<slug>/`.
 
 Project background animations live in `src/patterns/projects/<slug>.ts` and
-share the project palette in `src/patterns/palettes.ts`. Run `npm run build:site`
-to refresh the shared bundle and the animation chunks in `public_html/animations/`.
+share the project palette in `src/patterns/palettes.ts`. On a fresh checkout, run
+`npm ci` followed by `npm run build:site` before static preview or deployment.
+Git ignores the generated bundle, animation chunks, source maps, and animation CSS.
 
 The feature pages and their local media are versioned here. Launch links use the
 existing demo builds under `public_html/with/` and `public_html/where/`. Copy
